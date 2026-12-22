@@ -412,29 +412,29 @@ summary {
   appearance: none;
   -webkit-appearance: none;
   width: clamp(80px, 12vw, 140px);
-  height: 3px;
+  height: 1.5px;
   margin: 0 6px;
-  border-radius: 3px;
+  border-radius: 2px;
   background: linear-gradient(to right, var(--accent) var(--pct, 0%), var(--line) var(--pct, 0%));
   outline: none;
 }
 
 .tw-scrub::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 11px;
-  height: 11px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: #d9d8ff;
-  box-shadow: 0 0 8px var(--accent);
+  box-shadow: 0 0 6px var(--accent);
 }
 
 .tw-scrub::-moz-range-thumb {
-  width: 11px;
-  height: 11px;
+  width: 7px;
+  height: 7px;
   border: 0;
   border-radius: 50%;
   background: #d9d8ff;
-  box-shadow: 0 0 8px var(--accent);
+  box-shadow: 0 0 6px var(--accent);
 }
 
 /* phones: no room under the connect line once the intro is done */
