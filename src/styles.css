@@ -88,6 +88,9 @@ summary {
   /* header + footer stay pinned; long pages scroll inside main */
   overflow-y: auto;
   scrollbar-width: thin;
+  /* overflow-y:auto also clips x — give glows/pings room without shifting content */
+  padding-inline: 16px;
+  margin-inline: -16px;
 }
 
 /* ---------------- header ---------------- */

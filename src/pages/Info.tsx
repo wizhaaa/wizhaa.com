@@ -7,7 +7,7 @@ const T = {
   cmd: "whoami",
   name: "Will Zhang",
   rest: " is a developer, engineer, & student based on the East Coast.",
-  now: "currently building governance for the cloud",
+  now: "currently building governance for the cloud @ aws",
   degree: "BA Computer Science & Economics",
   school: "@Cornell University",
 };
