@@ -5,7 +5,14 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactNode
  * (in declaration order via `segments`), so text types out block by block.
  * Untyped text is rendered invisibly, so the layout never jumps.
  */
-export type Segment = { id: string; text: string; pause?: number };
+export type Segment = {
+  id: string;
+  text: string;
+  /** ms to wait before this segment starts */
+  pause?: number;
+  /** per-char delay multiplier for this segment (2 = twice as slow) */
+  slow?: number;
+};
 
 type Ctx = { progress: number; starts: Record<string, number>; total: number };
 const TypeCtx = createContext<Ctx>({ progress: Infinity, starts: {}, total: 0 });
@@ -22,16 +29,18 @@ export function TypewriterProvider({
   children: ReactNode;
 }) {
   const reduced = useMemo(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches, []);
-  const { starts, total, pauses } = useMemo(() => {
+  const { starts, total, pauses, mult } = useMemo(() => {
     const starts: Record<string, number> = {};
     const pauses: Record<number, number> = {};
+    const mult: number[] = []; // per-character speed multiplier
     let i = 0;
     for (const s of segments) {
       starts[s.id] = i;
       if (s.pause) pauses[i] = s.pause;
+      for (let k = 0; k < s.text.length; k++) mult.push(s.slow ?? 1);
       i += s.text.length;
     }
-    return { starts, total: i, pauses };
+    return { starts, total: i, pauses, mult };
   }, [segments]);
 
   const [progress, setProgress] = useState(reduced ? total : 0);
@@ -41,10 +50,10 @@ export function TypewriterProvider({
       onDone?.();
       return;
     }
-    const jitter = speed * (0.6 + Math.random() * 0.8);
+    const jitter = speed * (mult[progress] ?? 1) * (0.6 + Math.random() * 0.8);
     const id = setTimeout(() => setProgress((p) => p + 1), (pauses[progress] ?? 0) + jitter);
     return () => clearTimeout(id);
-  }, [progress, total, pauses, speed, onDone]);
+  }, [progress, total, pauses, mult, speed, onDone]);
 
   // click / key anywhere to skip
   useEffect(() => {

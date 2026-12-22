@@ -6,16 +6,19 @@ import { Typed, TypewriterProvider, useStarted, useTypingDone, type Segment } fr
 const T = {
   cmd: "whoami",
   name: "Will Zhang",
-  rest: " is a developer, engineer, & student based on the East Coast.",
+  rest1: " is a developer",
+  rest2: ", engineer, & student based on the East Coast.",
   now: "currently building governance for the cloud @ aws",
   degree: "BA Computer Science & Economics",
   school: "@Cornell University",
 };
 
 const SEGMENTS: Segment[] = [
-  { id: "cmd", text: T.cmd, pause: 600 },
-  { id: "name", text: T.name, pause: 450 },
-  { id: "rest", text: T.rest },
+  // the opening ("whoami" … "is a developer") types slower, then it speeds up
+  { id: "cmd", text: T.cmd, pause: 600, slow: 2.4 },
+  { id: "name", text: T.name, pause: 450, slow: 2.4 },
+  { id: "rest1", text: T.rest1, slow: 2.4 },
+  { id: "rest2", text: T.rest2, pause: 120 },
   { id: "now", text: T.now, pause: 350 },
   { id: "degree", text: T.degree, pause: 250 },
   { id: "school", text: T.school, pause: 120 },
@@ -189,7 +192,8 @@ function InfoBody({ btn }: { btn: Btn }) {
 
         <h1 className="hero-title serif">
           <Typed id="name" text={T.name} typedClassName="underline" />
-          <Typed id="rest" text={T.rest} />
+          <Typed id="rest1" text={T.rest1} />
+          <Typed id="rest2" text={T.rest2} />
         </h1>
 
         <p className="currently">
