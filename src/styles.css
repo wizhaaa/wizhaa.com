@@ -353,11 +353,40 @@ summary {
   gap: 4px;
 }
 
+.cta-line {
+  display: flex;
+  align-items: baseline;
+  white-space: pre;
+}
+
 .cta-cmd {
   position: relative;
-  align-self: flex-start;
   padding: 6px 0;
   white-space: pre;
+}
+
+/* tappable typing area to the right of the command */
+.cta-field {
+  position: relative;
+  display: inline-block;
+  min-width: 12ch;
+  padding: 6px 0;
+  white-space: pre;
+  cursor: text;
+}
+
+.cta-field-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: transparent;
+  caret-color: transparent;
+  font-size: 16px; /* ≥16px stops iOS from zooming on focus */
+  outline: none;
 }
 
 .cta-cmd::after {

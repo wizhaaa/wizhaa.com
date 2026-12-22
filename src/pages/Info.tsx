@@ -43,79 +43,118 @@ const MAX_INPUT = 10;
 type Stage = "input" | "confirm" | "result";
 
 /**
- * `$ connect --linkedin <input>█` — once the intro finishes, visitors can type
- * (up to 10 chars). Enter asks `open linkedin? (y/n)`; yes opens it.
+ * `$ connect --linkedin <input>█`
+ * - The `$ connect --linkedin` part is a plain link: click/tap opens LinkedIn.
+ * - To its right is an input area (up to 10 chars). Desktop: just start typing.
+ *   Mobile: tap that area — an invisible <input> brings up the keyboard.
+ * - Enter asks `open linkedin? (y/n)`; y / ye / yes opens it.
  */
 function ConnectPrompt({ active }: { active: boolean }) {
   const [input, setInput] = useState("");
   const [answer, setAnswer] = useState("");
   const [stage, setStage] = useState<Stage>("input");
   const [result, setResult] = useState("");
-  const linkRef = useRef<HTMLAnchorElement>(null);
+  const fieldRef = useRef<HTMLInputElement>(null);
 
+  const max = stage === "input" ? MAX_INPUT : 3;
+  const value = stage === "input" ? input : answer;
+  const setValue = (v: string) => (stage === "input" ? setInput : setAnswer)(v.slice(0, max));
+
+  const reset = () => {
+    setStage("input");
+    setInput("");
+    setAnswer("");
+    setResult("");
+  };
+
+  const submit = () => {
+    if (stage === "input") {
+      setStage("confirm");
+      return;
+    }
+    if (stage !== "confirm") return;
+    const a = answer.trim().toLowerCase();
+    if (a === "y" || a === "ye" || a === "yes") {
+      window.open(LINKEDIN, "_blank", "noopener,noreferrer");
+      setResult("opening linkedin…");
+      fieldRef.current?.blur();
+    } else if (a === "n" || a === "no") {
+      setResult("aborted.");
+      fieldRef.current?.blur();
+    } else {
+      setAnswer("");
+      return; // keep asking
+    }
+    setStage("result");
+  };
+
+  // Desktop: type anywhere on the page (when nothing else has focus).
   useEffect(() => {
     if (!active || stage === "result") return;
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const el = document.activeElement;
-      if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) return;
-      if (e.key === "Enter" && el === linkRef.current) return; // native link activation
-
-      const edit = stage === "input" ? setInput : setAnswer;
-      const max = stage === "input" ? MAX_INPUT : 3;
-
+      if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) return; // the field handles itself
+      if (e.key === "Enter" && el instanceof HTMLAnchorElement) return; // native link activation
       if (e.key === "Enter") {
         e.preventDefault();
-        if (stage === "input") {
-          setStage("confirm");
-          return;
-        }
-        const a = answer.trim().toLowerCase();
-        if (a === "y" || a === "ye" || a === "yes") {
-          window.open(LINKEDIN, "_blank", "noopener,noreferrer");
-          setResult("opening linkedin…");
-        } else if (a === "n" || a === "no") {
-          setResult("aborted.");
-        } else {
-          setAnswer("");
-          return; // keep asking
-        }
-        setStage("result");
+        submit();
       } else if (e.key === "Escape") {
-        setStage("input");
-        setInput("");
-        setAnswer("");
+        reset();
       } else if (e.key === "Backspace") {
         e.preventDefault();
-        edit((v) => v.slice(0, -1));
+        setValue(value.slice(0, -1));
       } else if (e.key.length === 1) {
         e.preventDefault();
-        edit((v) => (v.length < max ? v + e.key : v));
+        setValue(value + e.key);
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [active, stage, answer]);
+  });
 
   // after showing the result, reset to a fresh prompt
   useEffect(() => {
     if (stage !== "result") return;
-    const id = setTimeout(() => {
-      setStage("input");
-      setInput("");
-      setAnswer("");
-      setResult("");
-    }, 1800);
+    const id = setTimeout(reset, 1800);
     return () => clearTimeout(id);
   }, [stage]);
 
+  const caretOnLine = stage === "input";
   return (
     <div className={`cta cta-cmd-wrap pill-reveal ${active ? "is-in" : ""}`}>
-      <a ref={linkRef} className="cta-cmd" href={LINKEDIN} target="_blank" rel="noreferrer">
-        <span className="cta-sigil">$</span> connect <span className="cta-flag">--linkedin</span>{" "}
-        <span className="cta-input">{input}</span>
-        {stage === "input" && <span className="type-caret is-idle cta-caret" aria-hidden />}
-      </a>
+      <div className="cta-line">
+        <a className="cta-cmd" href={LINKEDIN} target="_blank" rel="noreferrer">
+          <span className="cta-sigil">$</span> connect <span className="cta-flag">--linkedin</span>
+        </a>{" "}
+        <label className="cta-field">
+          <span className="cta-input">{input}</span>
+          {caretOnLine && <span className="type-caret is-idle cta-caret" aria-hidden />}
+          {/* invisible real input — gives mobile a keyboard; desktop can use it too */}
+          <input
+            ref={fieldRef}
+            className="cta-field-input"
+            aria-label="Type a message, then press enter"
+            value={value}
+            disabled={!active || stage === "result"}
+            maxLength={max}
+            autoComplete="off"
+            autoCorrect="off"
+            autoCapitalize="off"
+            spellCheck={false}
+            enterKeyHint="go"
+            onChange={(e) => setValue(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") {
+                e.preventDefault();
+                submit();
+              } else if (e.key === "Escape") {
+                reset();
+              }
+            }}
+          />
+        </label>
+      </div>
       {/* reply line: space is always reserved so the layout never jumps */}
       <p className={`cta-reply ${stage === "input" ? "is-empty" : ""}`} aria-live="polite">
         {stage === "result" ? (
