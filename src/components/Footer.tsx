@@ -8,13 +8,12 @@ const socials = [
   { href: "mailto:wz282@cornell.edu", label: "Email", Icon: FiSend },
 ];
 
-function useEastCoastTime() {
-  const fmt = () =>
-    new Date().toLocaleTimeString("en-US", {
-      timeZone: "America/New_York",
-      hour: "2-digit",
-      minute: "2-digit",
-    });
+const fmtTime = (timeZone?: string) =>
+  new Date().toLocaleTimeString("en-US", { timeZone, hour: "2-digit", minute: "2-digit" });
+
+/** [east coast time, visitor's local time], refreshed every 15s. */
+function useTimes() {
+  const fmt = () => [fmtTime("America/New_York"), fmtTime()] as const;
   const [t, setT] = useState(fmt);
   useEffect(() => {
     const id = setInterval(() => setT(fmt()), 15_000);
@@ -24,11 +23,14 @@ function useEastCoastTime() {
 }
 
 export default function Footer() {
-  const time = useEastCoastTime();
+  const [myTime, yourTime] = useTimes();
   return (
     <footer className="footer">
-      <span className="footer-copy">© {new Date().getFullYear()} William Zhang</span>
-      <span className="footer-time">NYC {time}</span>
+      <span className="footer-copy">made by will</span>
+      <span className="footer-time">
+        <span>NYC/DC {myTime}</span>
+        <span>YOUR TIME {yourTime}</span>
+      </span>
       <div className="footer-icons">
         {socials.map(({ href, label, Icon }) => (
           <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label}>

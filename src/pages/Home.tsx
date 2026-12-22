@@ -19,7 +19,7 @@ export default function Home() {
       </div>
 
       <div className="hero-stage">
-        <img className="memoji" src="/memoji.gif" alt="Will's memoji" />
+        <img className="memoji" src="/memoji.gif" alt="Will's memoji" draggable={false} />
       </div>
     </section>
   );
