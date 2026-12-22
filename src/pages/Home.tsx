@@ -1,7 +1,3 @@
-import { lazy, Suspense } from "react";
-
-const MemojiCanvas = lazy(() => import("../three/MemojiCanvas"));
-
 export default function Home() {
   return (
     <section className="hero">
@@ -23,10 +19,7 @@ export default function Home() {
       </div>
 
       <div className="hero-stage">
-        <Suspense fallback={<img className="stage-fallback" src="/memoji_smile.png" alt="" />}>
-          <MemojiCanvas />
-        </Suspense>
-        <span className="stage-hint">drag to spin · tap to wink</span>
+        <img className="memoji" src="/memoji.gif" alt="Will's memoji" />
       </div>
     </section>
   );

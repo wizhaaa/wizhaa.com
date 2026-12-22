@@ -67,6 +67,9 @@ button {
 .main {
   min-height: 0;
   display: flex;
+  /* header + footer stay pinned; long pages scroll inside main */
+  overflow-y: auto;
+  scrollbar-width: thin;
 }
 
 /* ---------------- header ---------------- */
@@ -204,40 +207,86 @@ button {
   height: 100%;
   min-height: 0;
   max-height: 720px;
+  /* the fade animation isolates blending, so give the blend a bg to work against */
+  background: var(--bg);
   animation: fade 1.4s ease 0.2s both;
 }
 
-.stage-canvas {
-  position: absolute !important;
-  inset: 0;
-  cursor: grab;
-  touch-action: none;
-}
-
-.stage-canvas:active {
-  cursor: grabbing;
-}
-
-.stage-fallback {
+.memoji {
   position: absolute;
   inset: 0;
   margin: auto;
-  width: min(60%, 280px);
-  opacity: 0.6;
+  width: min(100%, 340px);
+  max-height: 100%;
+  object-fit: contain;
+  /* gif has a black backdrop — "lighten" lets the page bg show through it */
+  mix-blend-mode: lighten;
 }
 
-.stage-hint {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  transform: translateX(-50%);
+/* ---------------- work ---------------- */
+.work {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 3dvh, 32px);
+  padding: clamp(8px, 2dvh, 24px) 0 clamp(16px, 3dvh, 32px);
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.work-title {
+  font-size: clamp(28px, 4vw, 48px);
+}
+
+.work-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2.5vw, 32px);
+}
+
+.work-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.work-thumb {
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg-raised);
+}
+
+.work-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.85);
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.3s;
+}
+
+.work-card:hover .work-thumb img {
+  transform: scale(1.04);
+  filter: none;
+}
+
+.work-meta h2 {
+  font-size: clamp(20px, 1.8vw, 26px);
+}
+
+.work-meta sup {
+  font-family: var(--sans);
   font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.06em;
   color: var(--fg-muted);
-  opacity: 0.7;
-  pointer-events: none;
-  white-space: nowrap;
+  margin-left: 4px;
+}
+
+.work-meta p {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--fg-muted);
 }
 
 /* ---------------- soon ---------------- */
@@ -358,6 +407,10 @@ button {
     order: -1;
   }
 
+  .memoji {
+    width: min(70%, 260px);
+  }
+
   .hero-copy {
     gap: clamp(10px, 2dvh, 20px);
   }
@@ -372,6 +425,16 @@ button {
 
   .footer-copy {
     display: none;
+  }
+
+  .work-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .work-grid {
+    grid-template-columns: 1fr;
   }
 }
 

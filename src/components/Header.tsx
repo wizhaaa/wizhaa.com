@@ -3,7 +3,8 @@ import { NavLink, useLocation } from "react-router";
 import { FiMenu, FiX } from "react-icons/fi";
 
 const links = [
-  { to: "/", label: "Work" },
+  { to: "/", label: "~/." },
+  { to: "/work", label: "Work" },
   { to: "/about", label: "Info" },
   { to: "/resume", label: "Resume" },
 ];

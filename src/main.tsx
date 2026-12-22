@@ -6,6 +6,7 @@ import { Analytics } from "@vercel/analytics/react";
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
 import Soon from "./pages/Soon";
+import Work from "./pages/Work";
 import "./styles.css";
 
 createRoot(document.getElementById("root")!).render(
@@ -14,6 +15,7 @@ createRoot(document.getElementById("root")!).render(
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
+          <Route path="work" element={<Work />} />
           <Route path="*" element={<Soon />} />
         </Route>
       </Routes>
