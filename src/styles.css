@@ -342,10 +342,10 @@ summary {
 .skip-hint {
   position: absolute;
   left: 50%;
-  bottom: clamp(6px, 1.5dvh, 14px);
+  bottom: clamp(18px, 4dvh, 40px);
   transform: translateX(-50%);
   font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
+  font-size: 13px;
   letter-spacing: 0.08em;
   color: var(--fg-muted);
   opacity: 0.55;
