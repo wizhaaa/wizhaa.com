@@ -47,7 +47,7 @@ type Stage = "input" | "confirm" | "result";
  * - The `$ connect --linkedin` part is a plain link: click/tap opens LinkedIn.
  * - To its right is an input area (up to 10 chars). Desktop: just start typing.
  *   Mobile: tap that area — an invisible <input> brings up the keyboard.
- * - Enter asks `open linkedin? (y/n)`; y / ye / yes opens it.
+ * - Enter asks `open linkedin? (Y/n)`; Enter (default yes), y, ye or yes opens it.
  */
 function ConnectPrompt({ active }: { active: boolean }) {
   const [input, setInput] = useState("");
@@ -74,7 +74,7 @@ function ConnectPrompt({ active }: { active: boolean }) {
     }
     if (stage !== "confirm") return;
     const a = answer.trim().toLowerCase();
-    if (a === "y" || a === "ye" || a === "yes") {
+    if (a === "" || a === "y" || a === "ye" || a === "yes") {
       window.open(LINKEDIN, "_blank", "noopener,noreferrer");
       setResult("opening linkedin…");
       fieldRef.current?.blur();
@@ -126,7 +126,7 @@ function ConnectPrompt({ active }: { active: boolean }) {
       <div className="cta-line">
         <a className="cta-cmd" href={LINKEDIN} target="_blank" rel="noreferrer">
           <span className="cta-sigil">$</span> connect <span className="cta-flag">--linkedin</span>
-        </a>{" "}
+        </a>
         <label className="cta-field">
           <span className="cta-input">{input}</span>
           {caretOnLine && <span className="type-caret is-idle cta-caret" aria-hidden />}
@@ -161,7 +161,7 @@ function ConnectPrompt({ active }: { active: boolean }) {
           <span className="cta-result">{result}</span>
         ) : (
           <>
-            open linkedin? <span className="cta-flag">(y/n)</span> <span className="cta-input">{answer}</span>
+            open linkedin? <span className="cta-flag">(Y/n)</span> <span className="cta-input">{answer}</span>
             {stage === "confirm" && <span className="type-caret is-idle cta-caret" aria-hidden />}
           </>
         )}

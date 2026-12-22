@@ -370,6 +370,7 @@ summary {
   position: relative;
   display: inline-block;
   min-width: 12ch;
+  margin-left: 1ch; /* one space after --linkedin (flex drops literal spaces) */
   padding: 6px 0;
   white-space: pre;
   cursor: text;
