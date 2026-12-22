@@ -267,7 +267,7 @@ summary {
   pointer-events: none;
   background:
     /* subtle cursor glow */
-    radial-gradient(260px circle at var(--gx, 70%) var(--gy, 45%), rgb(91 88 255 / 0.08), transparent 70%),
+    radial-gradient(240px circle at var(--gx, 70%) var(--gy, 45%), rgb(91 88 255 / 0.035), transparent 70%),
     /* ombre wash rising from the bottom-right corner */
     radial-gradient(ellipse 80% 75% at 100% 100%, rgb(91 88 255 / 0.24), rgb(91 88 255 / 0.1) 40%, rgb(91 88 255 / 0.03) 65%, transparent 85%);
 }
