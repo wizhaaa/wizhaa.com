@@ -71,7 +71,7 @@ function ConnectPrompt({ active }: { active: boolean }) {
           return;
         }
         const a = answer.trim().toLowerCase();
-        if (a === "y" || a === "yes") {
+        if (a === "y" || a === "ye" || a === "yes") {
           window.open(LINKEDIN, "_blank", "noopener,noreferrer");
           setResult("opening linkedin…");
         } else if (a === "n" || a === "no") {
