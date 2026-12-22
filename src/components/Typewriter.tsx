@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
 /**
  * One shared typing timeline for a page. Each <Typed> claims a slice of it
@@ -14,8 +14,30 @@ export type Segment = {
   slow?: number;
 };
 
-type Ctx = { progress: number; starts: Record<string, number>; total: number };
-const TypeCtx = createContext<Ctx>({ progress: Infinity, starts: {}, total: 0 });
+type Ctx = {
+  progress: number;
+  starts: Record<string, number>;
+  total: number;
+  paused: boolean;
+  rate: number;
+  setPaused: (p: boolean) => void;
+  cycleRate: () => void;
+  seek: (n: number) => void;
+};
+const TypeCtx = createContext<Ctx>({
+  progress: Infinity,
+  starts: {},
+  total: 0,
+  paused: false,
+  rate: 1,
+  setPaused: () => {},
+  cycleRate: () => {},
+  seek: () => {},
+});
+
+const RATES = [1, 2, 4, 0.5];
+/** Elements inside this selector don't trigger "click anywhere to skip". */
+export const CONTROLS_SELECTOR = "[data-tw-controls]";
 
 export function TypewriterProvider({
   segments,
@@ -43,30 +65,74 @@ export function TypewriterProvider({
     return { starts, total: i, pauses, mult };
   }, [segments]);
 
-  const [progress, setProgress] = useState(reduced ? total : 0);
+  const [progress, setProgressRaw] = useState(reduced ? total : 0);
+  const [paused, setPaused] = useState(false);
+  const [rate, setRate] = useState(1);
+  const clamp = (n: number) => Math.max(0, Math.min(total, Math.round(n)));
+  const seek = (n: number) => setProgressRaw(clamp(n));
+  const cycleRate = () => setRate((r) => RATES[(RATES.indexOf(r) + 1) % RATES.length]);
+  const progressRef = useRef(progress);
+  progressRef.current = progress;
 
   useEffect(() => {
     if (progress >= total) {
       onDone?.();
       return;
     }
-    const jitter = speed * (mult[progress] ?? 1) * (0.6 + Math.random() * 0.8);
-    const id = setTimeout(() => setProgress((p) => p + 1), (pauses[progress] ?? 0) + jitter);
+    if (paused) return;
+    const jitter = (speed * (mult[progress] ?? 1) * (0.6 + Math.random() * 0.8)) / rate;
+    const id = setTimeout(() => setProgressRaw((p) => p + 1), (pauses[progress] ?? 0) / rate + jitter);
     return () => clearTimeout(id);
-  }, [progress, total, pauses, mult, speed, onDone]);
+  }, [progress, total, pauses, mult, speed, rate, paused, onDone]);
 
-  // click / key anywhere to skip
+  // While typing: click/tap or any key skips; Space pauses; ←/→ scrub.
+  // Scroll wheel scrubs any time (down = forward, up = rewind).
   useEffect(() => {
-    const skip = () => setProgress(total);
-    window.addEventListener("keydown", skip);
-    window.addEventListener("pointerdown", skip);
-    return () => {
-      window.removeEventListener("keydown", skip);
-      window.removeEventListener("pointerdown", skip);
+    const inControls = (t: EventTarget | null) => t instanceof Element && !!t.closest(CONTROLS_SELECTOR);
+    const typing = () => progressRef.current < total;
+    const onKey = (e: KeyboardEvent) => {
+      if (!typing() || e.metaKey || e.ctrlKey || e.altKey || inControls(e.target)) return;
+      if (e.key === " ") {
+        e.preventDefault();
+        setPaused((p) => !p);
+      } else if (e.key === "ArrowLeft") {
+        setProgressRaw((p) => clamp(p - 8));
+      } else if (e.key === "ArrowRight") {
+        setProgressRaw((p) => clamp(p + 8));
+      } else if (e.key !== "Tab" && e.key !== "Shift") {
+        setProgressRaw(total);
+      }
     };
+    const onDown = (e: PointerEvent) => {
+      if (typing() && !inControls(e.target)) setProgressRaw(total);
+    };
+    let acc = 0;
+    const onWheel = (e: WheelEvent) => {
+      const scroller = e.target instanceof Element ? e.target.closest(".main") : null;
+      if (scroller && scroller.scrollHeight > scroller.clientHeight) return; // let real scrolling win
+      acc += e.deltaY;
+      const step = Math.trunc(acc / 12);
+      if (step) {
+        acc -= step * 12;
+        setProgressRaw((p) => clamp(p + step));
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onDown);
+    window.addEventListener("wheel", onWheel, { passive: true });
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onDown);
+      window.removeEventListener("wheel", onWheel);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [total]);
 
-  return <TypeCtx.Provider value={{ progress, starts, total }}>{children}</TypeCtx.Provider>;
+  return (
+    <TypeCtx.Provider value={{ progress, starts, total, paused, rate, setPaused, cycleRate, seek }}>
+      {children}
+    </TypeCtx.Provider>
+  );
 }
 
 /** Renders one segment's text, typed according to the shared timeline. */
@@ -104,4 +170,46 @@ export function useStarted(id: string) {
 export function useTypingDone() {
   const { progress, total } = useContext(TypeCtx);
   return progress >= total;
+}
+
+/** Tape-deck style controls: restart, rewind, play/pause, forward, speed, scrub bar. */
+export function TypewriterControls({ className = "" }: { className?: string }) {
+  const { progress, total, paused, rate, setPaused, cycleRate, seek } = useContext(TypeCtx);
+  const done = progress >= total;
+  const pct = total ? (progress / total) * 100 : 100;
+  return (
+    <div className={`tw-controls ${className}`} data-tw-controls role="group" aria-label="Intro playback">
+      <button type="button" onClick={() => { seek(0); setPaused(false); }} aria-label="Restart" title="restart">
+        ⟲
+      </button>
+      <button type="button" onClick={() => seek(progress - 12)} aria-label="Rewind" title="rewind">
+        «
+      </button>
+      <button
+        type="button"
+        onClick={() => (done ? (seek(0), setPaused(false)) : setPaused(!paused))}
+        aria-label={done ? "Replay" : paused ? "Play" : "Pause"}
+        title={done ? "replay" : paused ? "play" : "pause"}
+        className="tw-play"
+      >
+        {done || paused ? "▶" : "❚❚"}
+      </button>
+      <button type="button" onClick={() => seek(progress + 12)} aria-label="Forward" title="forward">
+        »
+      </button>
+      <input
+        className="tw-scrub"
+        type="range"
+        min={0}
+        max={total}
+        value={Math.min(progress, total)}
+        onChange={(e) => seek(Number(e.target.value))}
+        aria-label="Scrub intro"
+        style={{ "--pct": `${pct}%` } as React.CSSProperties}
+      />
+      <button type="button" onClick={cycleRate} aria-label={`Speed ${rate}x`} title="speed" className="tw-rate">
+        {rate}×
+      </button>
+    </div>
+  );
 }
