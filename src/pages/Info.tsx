@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useSearchParams } from "react-router";
 import GlowField from "../components/GlowField";
 import { Typed, TypewriterProvider, useStarted, useTypingDone, type Segment } from "../components/Typewriter";
@@ -21,31 +20,28 @@ const SEGMENTS: Segment[] = [
   { id: "school", text: T.school, pause: 120 },
 ];
 
-/** Experiment page: everything types out like a terminal session. ?speed=<ms per char> to tune. */
+/** Experiment page: everything types out like a terminal session. ?speed=<ms per char>, ?btn=cmd|ghost|pill. */
 export default function Info() {
   const [params] = useSearchParams();
   const speed = Number(params.get("speed")) || 22;
+  const btn = (params.get("btn") ?? "cmd") as Btn;
 
   return (
     <>
       <GlowField />
       <TypewriterProvider segments={SEGMENTS} speed={speed}>
-        <InfoBody />
+        <InfoBody btn={btn} />
       </TypewriterProvider>
     </>
   );
 }
 
-function InfoBody() {
-  const [waving, setWaving] = useState(false);
+/** Connect-button experiments: ?btn=cmd (default) | ghost | pill (original). */
+type Btn = "cmd" | "ghost" | "pill";
+
+function InfoBody({ btn }: { btn: Btn }) {
   const nowStarted = useStarted("now");
   const done = useTypingDone();
-  const wave = {
-    onMouseEnter: () => setWaving(true),
-    onMouseLeave: () => setWaving(false),
-    onFocus: () => setWaving(true),
-    onBlur: () => setWaving(false),
-  };
 
   return (
     <section className="hero">
@@ -76,19 +72,24 @@ function InfoBody() {
         </p>
 
         <a
-          className={`pill pill-reveal ${done ? "is-in" : ""}`}
+          className={`${btn === "pill" ? "pill" : `cta cta-${btn}`} pill-reveal ${done ? "is-in" : ""}`}
           href="https://www.linkedin.com/in/notwz/"
           target="_blank"
           rel="noreferrer"
-          {...wave}
         >
-          connect _&gt;
+          {btn === "cmd" ? (
+            <>
+              <span className="cta-sigil">$</span> connect <span className="cta-flag">--linkedin</span>
+              <span className="cta-arrow">→</span>
+            </>
+          ) : (
+            <>connect _&gt;</>
+          )}
         </a>
       </div>
 
       <div className="hero-stage">
-        <img className={`memoji ${waving ? "is-hidden" : ""}`} src="/memoji.gif" alt="Will's memoji" draggable={false} />
-        <img className={`memoji memoji-wave ${waving ? "is-shown" : ""}`} src="/memoji_wave.png" alt="" draggable={false} />
+        <img className="memoji" src="/memoji.gif" alt="Will's memoji" draggable={false} />
       </div>
     </section>
   );
