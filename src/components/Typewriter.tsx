@@ -172,7 +172,7 @@ export function useTypingDone() {
   return progress >= total;
 }
 
-/** Tape-deck style controls: restart, rewind, play/pause, forward, speed, scrub bar. */
+/** Tape-deck style controls: restart, play/pause, forward, scrub bar, speed. */
 export function TypewriterControls({ className = "" }: { className?: string }) {
   const { progress, total, paused, rate, setPaused, cycleRate, seek } = useContext(TypeCtx);
   const done = progress >= total;
@@ -181,9 +181,6 @@ export function TypewriterControls({ className = "" }: { className?: string }) {
     <div className={`tw-controls ${className}`} data-tw-controls role="group" aria-label="Intro playback">
       <button type="button" onClick={() => { seek(0); setPaused(false); }} aria-label="Restart" title="restart">
         ⟲
-      </button>
-      <button type="button" onClick={() => seek(progress - 12)} aria-label="Rewind" title="rewind">
-        «
       </button>
       <button
         type="button"
