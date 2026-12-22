@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
 import GlowField from "../components/GlowField";
 import { Typed, TypewriterProvider, useStarted, useTypingDone, type Segment } from "../components/Typewriter";
@@ -33,6 +34,55 @@ export default function Info() {
         <InfoBody btn={btn} />
       </TypewriterProvider>
     </>
+  );
+}
+
+const LINKEDIN = "https://www.linkedin.com/in/notwz/";
+const MAX_INPUT = 10;
+
+/**
+ * `$ connect --linkedin ░░░░░░░░░░█  ↵` — once the intro finishes, visitors can
+ * type (up to 10 chars) right on this line; Enter opens LinkedIn.
+ */
+function ConnectPrompt({ active }: { active: boolean }) {
+  const [input, setInput] = useState("");
+  const ref = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    if (!active) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const el = document.activeElement;
+      if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) return;
+      const onLink = ref.current?.closest("a") === el;
+      if (e.key === "Enter") {
+        if (onLink) return; // native link activation already handles it
+        e.preventDefault();
+        window.open(LINKEDIN, "_blank", "noopener,noreferrer");
+        setInput("");
+      } else if (e.key === "Backspace") {
+        e.preventDefault();
+        setInput((v) => v.slice(0, -1));
+      } else if (e.key === "Escape") {
+        setInput("");
+      } else if (e.key.length === 1) {
+        e.preventDefault();
+        setInput((v) => (v.length < MAX_INPUT ? v + e.key : v));
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [active]);
+
+  return (
+    <span ref={ref} className="cta-line">
+      <span className="cta-sigil">$</span> connect <span className="cta-flag">--linkedin</span>
+      {input && <span className="cta-input"> {input}</span>}
+      <span className="type-caret is-idle cta-caret" aria-hidden />
+      <span className="cta-enter" aria-hidden>
+        ↵
+      </span>
+    </span>
   );
 }
 
@@ -78,10 +128,7 @@ function InfoBody({ btn }: { btn: Btn }) {
           rel="noreferrer"
         >
           {btn === "cmd" ? (
-            <>
-              <span className="cta-sigil">$</span> connect <span className="cta-flag">--linkedin</span>
-              <span className="cta-arrow">→</span>
-            </>
+            <ConnectPrompt active={done} />
           ) : (
             <>connect _&gt;</>
           )}

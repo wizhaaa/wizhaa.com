@@ -73,15 +73,14 @@ export function Typed({
   /** class applied only to the already-typed characters (e.g. an underline) */
   typedClassName?: string;
 }) {
-  const { progress, starts, total } = useContext(TypeCtx);
+  const { progress, starts } = useContext(TypeCtx);
   const start = starts[id] ?? 0;
   const n = Math.max(0, Math.min(text.length, progress - start));
   const active = progress >= start && progress < start + text.length;
-  const last = start + text.length === total && progress >= total;
   return (
     <span className={className}>
       {typedClassName ? <span className={typedClassName}>{text.slice(0, n)}</span> : text.slice(0, n)}
-      {(active || last) && <span className={`type-caret ${last ? "is-idle" : ""}`} />}
+      {active && <span className="type-caret" />}
       <span className="type-ghost">{text.slice(n)}</span>
     </span>
   );

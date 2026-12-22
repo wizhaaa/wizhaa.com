@@ -382,14 +382,36 @@ summary {
   color: #9d9bff;
 }
 
-.cta-arrow {
-  color: var(--accent-warm);
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+.cta-line {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5ch;
+  white-space: pre;
 }
 
-.cta-cmd:hover .cta-arrow,
-.cta-cmd:focus-visible .cta-arrow {
-  transform: translateX(6px);
+.cta-input {
+  color: var(--fg);
+}
+
+.cta-caret {
+  margin-left: -0.5ch; /* sit flush against the text, not after the flex gap */
+}
+
+.cta-caret::after {
+  background: var(--fg);
+}
+
+.cta-enter {
+  margin-left: 1.5ch;
+  color: var(--accent-warm);
+  opacity: 0.8;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s;
+}
+
+.cta-cmd:hover .cta-enter,
+.cta-cmd:focus-visible .cta-enter {
+  opacity: 1;
+  transform: translateX(4px);
 }
 
 /* B: ghost outline */
