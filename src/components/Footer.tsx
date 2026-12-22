@@ -11,6 +11,18 @@ const socials = [
 const fmtTime = (timeZone?: string) =>
   new Date().toLocaleTimeString("en-US", { timeZone, hour: "2-digit", minute: "2-digit" });
 
+/** "06:15 PM" → 06<blinking :>15 PM */
+function Clock({ value }: { value: string }) {
+  const [h, rest] = value.split(":");
+  return (
+    <>
+      {h}
+      <span className="blink">:</span>
+      {rest}
+    </>
+  );
+}
+
 /** [east coast time, visitor's local time], refreshed every 15s. */
 function useTimes() {
   const fmt = () => [fmtTime("America/New_York"), fmtTime()] as const;
@@ -28,8 +40,12 @@ export default function Footer() {
     <footer className="footer">
       <span className="footer-copy">made by will</span>
       <span className="footer-time">
-        <span>NYC/DC {myTime}</span>
-        <span>YOUR TIME {yourTime}</span>
+        <span>
+          NYC/DC <Clock value={myTime} />
+        </span>
+        <span>
+          YOUR TIME <Clock value={yourTime} />
+        </span>
       </span>
       <div className="footer-icons">
         {socials.map(({ href, label, Icon }) => (
