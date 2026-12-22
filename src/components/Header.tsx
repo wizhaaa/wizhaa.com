@@ -5,7 +5,7 @@ import { FiMenu, FiX } from "react-icons/fi";
 const links = [
   { to: "/", label: "~/." },
   { to: "/work", label: "Work" },
-  { to: "/about", label: "Info" },
+  { to: "/info", label: "Info" },
   { to: "/resume", label: "Resume" },
 ];
 

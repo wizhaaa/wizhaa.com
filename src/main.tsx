@@ -1,12 +1,13 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, Route, Routes } from "react-router";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router";
 import { Analytics } from "@vercel/analytics/react";
 
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
 import Soon from "./pages/Soon";
 import Work from "./pages/Work";
+import Info from "./pages/Info";
 import "./styles.css";
 
 createRoot(document.getElementById("root")!).render(
@@ -16,6 +17,8 @@ createRoot(document.getElementById("root")!).render(
         <Route element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="work" element={<Work />} />
+          <Route path="info" element={<Info />} />
+          <Route path="about" element={<Navigate to="/info" replace />} />
           <Route path="*" element={<Soon />} />
         </Route>
       </Routes>

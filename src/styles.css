@@ -235,9 +235,8 @@ summary {
   height: 100%;
   min-height: 0;
   max-height: 720px;
-  /* the fade animation isolates blending, so give the blend a bg to work against */
-  background: var(--bg);
-  animation: fade 1.4s ease 0.2s both;
+  /* no opacity/animation/z-index here: anything that creates a stacking
+     context would isolate the memoji's blend from the page behind it */
 }
 
 .memoji {
@@ -254,6 +253,130 @@ summary {
   user-select: none;
   -webkit-user-select: none;
   -webkit-user-drag: none;
+  animation: fade 1.4s ease 0.2s both;
+}
+
+/* ---------------- info (experiment) ---------------- */
+.glow-field {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(520px circle at var(--gx, 70%) var(--gy, 45%), rgb(91 88 255 / 0.16), transparent 65%),
+    radial-gradient(900px circle at 85% 110%, rgb(91 88 255 / 0.07), transparent 60%);
+}
+
+.glow-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.prompt {
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+  font-size: clamp(12px, 1.1vw, 15px);
+  letter-spacing: 0.01em;
+  color: var(--fg-muted);
+  white-space: nowrap;
+}
+
+.prompt-user {
+  color: #9d9bff;
+}
+
+.prompt-path {
+  color: var(--accent-warm);
+}
+
+.prompt-cmd {
+  color: var(--fg);
+}
+
+.prompt-caret {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.15em;
+  margin-left: 2px;
+  vertical-align: -0.2em;
+  background: var(--fg);
+  animation: blink 1s steps(1, end) infinite;
+}
+
+.info-copy {
+  animation: none;
+}
+
+.reveal {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 2.6dvh, 28px);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.currently {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  color: var(--fg);
+}
+
+.status-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+  flex: none;
+}
+
+.status-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes ping {
+  75%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+.memoji {
+  transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.memoji.is-hidden {
+  opacity: 0 !important;
+  transform: scale(0.94);
+}
+
+.memoji-wave {
+  mix-blend-mode: normal;
+  opacity: 0;
+  transform: translateY(12px) scale(0.94);
+  animation: none;
+}
+
+.memoji-wave.is-shown {
+  opacity: 1;
+  transform: none;
 }
 
 /* ---------------- work ---------------- */
