@@ -14,10 +14,10 @@ const T = {
 };
 
 const SEGMENTS: Segment[] = [
-  // the opening ("whoami" … "is a developer") types slower, then it speeds up
-  { id: "cmd", text: T.cmd, pause: 600, slow: 2.4 },
-  { id: "name", text: T.name, pause: 450, slow: 2.4 },
-  { id: "rest1", text: T.rest1, slow: 2.4 },
+  // the opening ("whoami" … "is a developer") types slower (~53ms/char), the rest at ~24ms/char
+  { id: "cmd", text: T.cmd, pause: 600, slow: 2.18 },
+  { id: "name", text: T.name, pause: 450, slow: 2.18 },
+  { id: "rest1", text: T.rest1, slow: 2.18 },
   { id: "rest2", text: T.rest2, pause: 120 },
   { id: "now", text: T.now, pause: 350 },
   { id: "degree", text: T.degree, pause: 250 },
@@ -27,7 +27,7 @@ const SEGMENTS: Segment[] = [
 /** Experiment page: everything types out like a terminal session. ?speed=<ms per char>, ?btn=cmd|ghost|pill. */
 export default function Info() {
   const [params] = useSearchParams();
-  const speed = Number(params.get("speed")) || 22;
+  const speed = Number(params.get("speed")) || 24.2; // ms per char
   const btn = (params.get("btn") ?? "cmd") as Btn;
 
   return (
@@ -182,6 +182,10 @@ function InfoBody({ btn }: { btn: Btn }) {
 
   return (
     <section className="hero">
+      <p className={`skip-hint ${done ? "is-gone" : ""}`} aria-hidden>
+        <span className="skip-touch">tap to skip</span>
+        <span className="skip-mouse">click or press any key to skip</span>
+      </p>
       <div className="hero-copy info-copy">
         <p className="prompt">
           <span className="prompt-user">will@wizhaa</span>

@@ -171,6 +171,7 @@ summary {
 
 /* ---------------- hero ---------------- */
 .hero {
+  position: relative;
   flex: 1;
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
@@ -336,6 +337,40 @@ summary {
 
 .info-copy {
   animation: none;
+}
+
+.skip-hint {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(6px, 1.5dvh, 14px);
+  transform: translateX(-50%);
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--fg-muted);
+  opacity: 0.55;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+  animation: fade 0.8s ease 0.6s both;
+}
+
+.skip-hint.is-gone {
+  opacity: 0;
+}
+
+.skip-touch {
+  display: none;
+}
+
+@media (hover: none) {
+  .skip-touch {
+    display: inline;
+  }
+
+  .skip-mouse {
+    display: none;
+  }
 }
 
 /* --- connect button experiments --- */
