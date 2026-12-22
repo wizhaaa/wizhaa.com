@@ -346,13 +346,18 @@ summary {
   color: var(--fg);
 }
 
-/* A: terminal command */
+/* A: terminal command (interactive) */
+.cta-cmd-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
 .cta-cmd {
   position: relative;
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.5ch;
+  align-self: flex-start;
   padding: 6px 0;
+  white-space: pre;
 }
 
 .cta-cmd::after {
@@ -382,36 +387,26 @@ summary {
   color: #9d9bff;
 }
 
-.cta-line {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.5ch;
-  white-space: pre;
-}
-
 .cta-input {
   color: var(--fg);
-}
-
-.cta-caret {
-  margin-left: -0.5ch; /* sit flush against the text, not after the flex gap */
 }
 
 .cta-caret::after {
   background: var(--fg);
 }
 
-.cta-enter {
-  margin-left: 1.5ch;
-  color: var(--accent-warm);
-  opacity: 0.8;
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s;
+.cta-reply {
+  min-height: 1.5em;
+  white-space: pre;
+  color: var(--fg-muted);
 }
 
-.cta-cmd:hover .cta-enter,
-.cta-cmd:focus-visible .cta-enter {
-  opacity: 1;
-  transform: translateX(4px);
+.cta-reply.is-empty {
+  visibility: hidden;
+}
+
+.cta-result {
+  color: var(--accent-warm);
 }
 
 /* B: ghost outline */
