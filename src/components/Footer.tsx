@@ -11,7 +11,6 @@ const socials = [
 const fmtTime = (timeZone?: string) =>
   new Date().toLocaleTimeString("en-US", { timeZone, hour: "2-digit", minute: "2-digit" });
 
-/** "06:15 PM" → 06<blinking :>15 PM */
 function Clock({ value }: { value: string }) {
   const [h, rest] = value.split(":");
   return (
@@ -23,7 +22,6 @@ function Clock({ value }: { value: string }) {
   );
 }
 
-/** [east coast time, visitor's local time], refreshed every 15s. */
 function useTimes() {
   const fmt = () => [fmtTime("America/New_York"), fmtTime()] as const;
   const [t, setT] = useState(fmt);

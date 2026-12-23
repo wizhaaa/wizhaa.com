@@ -1,9 +1,5 @@
 import { useEffect, useRef } from "react";
 
-/**
- * Soft purple glow that eases toward the pointer, plus a film-grain overlay.
- * Sits behind page content (z-index -1) so the memoji's blend picks it up.
- */
 export default function GlowField() {
   const ref = useRef<HTMLDivElement>(null);
 

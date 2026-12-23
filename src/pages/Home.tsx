@@ -1,3 +1,4 @@
+// Home: a typed terminal intro (see Typewriter) with an interactive `connect --linkedin` prompt.
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
 import GlowField from "../components/GlowField";
@@ -14,7 +15,7 @@ const T = {
 };
 
 const SEGMENTS: Segment[] = [
-  // the opening ("whoami" … "is a developer") types slower (~53ms/char), the rest at ~24ms/char
+
   { id: "cmd", text: T.cmd, pause: 600, slow: 2.18 },
   { id: "name", text: T.name, pause: 450, slow: 2.18 },
   { id: "rest1", text: T.rest1, slow: 2.18 },
@@ -24,10 +25,9 @@ const SEGMENTS: Segment[] = [
   { id: "school", text: T.school, pause: 120 },
 ];
 
-/** Home: everything types out like a terminal session. ?speed=<ms per char>, ?btn=cmd|ghost|pill. */
 export default function Home() {
   const [params] = useSearchParams();
-  const speed = Number(params.get("speed")) || 24.2; // ms per char
+  const speed = Number(params.get("speed")) || 24.2;
   const btn = (params.get("btn") ?? "cmd") as Btn;
 
   return (
@@ -45,13 +45,6 @@ const MAX_INPUT = 10;
 
 type Stage = "input" | "confirm" | "result";
 
-/**
- * `$ connect --linkedin <input>█`
- * - The `$ connect --linkedin` part is a plain link: click/tap opens LinkedIn.
- * - To its right is an input area (up to 10 chars). Desktop: just start typing.
- *   Mobile: tap that area — an invisible <input> brings up the keyboard.
- * - Enter asks `open linkedin? (Y/n)`; Enter (default yes), y, ye or yes opens it.
- */
 function ConnectPrompt({ active }: { active: boolean }) {
   const [input, setInput] = useState("");
   const [answer, setAnswer] = useState("");
@@ -86,19 +79,18 @@ function ConnectPrompt({ active }: { active: boolean }) {
       fieldRef.current?.blur();
     } else {
       setAnswer("");
-      return; // keep asking
+      return;
     }
     setStage("result");
   };
 
-  // Desktop: type anywhere on the page (when nothing else has focus).
   useEffect(() => {
     if (!active || stage === "result") return;
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const el = document.activeElement;
-      if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) return; // the field handles itself
-      if (e.key === "Enter" && el instanceof HTMLAnchorElement) return; // native link activation
+      if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) return;
+      if (e.key === "Enter" && el instanceof HTMLAnchorElement) return;
       if (e.key === "Enter") {
         e.preventDefault();
         submit();
@@ -116,7 +108,6 @@ function ConnectPrompt({ active }: { active: boolean }) {
     return () => window.removeEventListener("keydown", onKey);
   });
 
-  // after showing the result, reset to a fresh prompt
   useEffect(() => {
     if (stage !== "result") return;
     const id = setTimeout(reset, 1800);
@@ -133,7 +124,6 @@ function ConnectPrompt({ active }: { active: boolean }) {
         <label className="cta-field">
           <span className="cta-input">{input}</span>
           {caretOnLine && <span className="type-caret is-idle cta-caret" aria-hidden />}
-          {/* invisible real input — gives mobile a keyboard; desktop can use it too */}
           <input
             ref={fieldRef}
             className="cta-field-input"
@@ -158,7 +148,6 @@ function ConnectPrompt({ active }: { active: boolean }) {
           />
         </label>
       </div>
-      {/* reply line: space is always reserved so the layout never jumps */}
       <p className={`cta-reply ${stage === "input" ? "is-empty" : ""}`} aria-live="polite">
         {stage === "result" ? (
           <span className="cta-result">{result}</span>
@@ -173,7 +162,6 @@ function ConnectPrompt({ active }: { active: boolean }) {
   );
 }
 
-/** Connect-button experiments: ?btn=cmd (default) | ghost | pill (original). */
 type Btn = "cmd" | "ghost" | "pill";
 
 function HomeBody({ btn }: { btn: Btn }) {

@@ -1,16 +1,12 @@
+// Shared typing timeline: <Typed> segments type in order; supports pause, seek, skip and a scrub bar.
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
-/**
- * One shared typing timeline for a page. Each <Typed> claims a slice of it
- * (in declaration order via `segments`), so text types out block by block.
- * Untyped text is rendered invisibly, so the layout never jumps.
- */
 export type Segment = {
   id: string;
   text: string;
-  /** ms to wait before this segment starts */
+
   pause?: number;
-  /** per-char delay multiplier for this segment (2 = twice as slow) */
+
   slow?: number;
 };
 
@@ -36,7 +32,7 @@ const TypeCtx = createContext<Ctx>({
 });
 
 const RATES = [1, 2, 4, 0.5];
-/** Elements inside this selector don't trigger "click anywhere to skip". */
+
 export const CONTROLS_SELECTOR = "[data-tw-controls]";
 
 export function TypewriterProvider({
@@ -54,7 +50,7 @@ export function TypewriterProvider({
   const { starts, total, pauses, mult } = useMemo(() => {
     const starts: Record<string, number> = {};
     const pauses: Record<number, number> = {};
-    const mult: number[] = []; // per-character speed multiplier
+    const mult: number[] = [];
     let i = 0;
     for (const s of segments) {
       starts[s.id] = i;
@@ -85,14 +81,12 @@ export function TypewriterProvider({
     return () => clearTimeout(id);
   }, [progress, total, pauses, mult, speed, rate, paused, onDone]);
 
-  // While typing: click/tap or any key skips; Space pauses; ←/→ scrub.
-  // Scroll wheel scrubs any time (down = forward, up = rewind).
   useEffect(() => {
     const inControls = (t: EventTarget | null) => t instanceof Element && !!t.closest(CONTROLS_SELECTOR);
     const typing = () => progressRef.current < total;
     const onKey = (e: KeyboardEvent) => {
       if (!typing() || e.metaKey || e.ctrlKey || e.altKey) return;
-      // a focused control keeps its own Space/arrow behaviour; every other key still skips
+
       if (inControls(e.target) && [" ", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
       if (e.key === " ") {
         e.preventDefault();
@@ -111,7 +105,7 @@ export function TypewriterProvider({
     let acc = 0;
     const onWheel = (e: WheelEvent) => {
       const scroller = e.target instanceof Element ? e.target.closest(".main") : null;
-      if (scroller && scroller.scrollHeight > scroller.clientHeight) return; // let real scrolling win
+      if (scroller && scroller.scrollHeight > scroller.clientHeight) return;
       acc += e.deltaY;
       const step = Math.trunc(acc / 12);
       if (step) {
@@ -127,7 +121,7 @@ export function TypewriterProvider({
       window.removeEventListener("pointerdown", onDown);
       window.removeEventListener("wheel", onWheel);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
   }, [total]);
 
   return (
@@ -137,7 +131,6 @@ export function TypewriterProvider({
   );
 }
 
-/** Renders one segment's text, typed according to the shared timeline. */
 export function Typed({
   id,
   text,
@@ -147,7 +140,7 @@ export function Typed({
   id: string;
   text: string;
   className?: string;
-  /** class applied only to the already-typed characters (e.g. an underline) */
+
   typedClassName?: string;
 }) {
   const { progress, starts } = useContext(TypeCtx);
@@ -163,7 +156,6 @@ export function Typed({
   );
 }
 
-/** True once the timeline has reached the given segment. */
 export function useStarted(id: string) {
   const { progress, starts } = useContext(TypeCtx);
   return progress >= (starts[id] ?? 0);
@@ -174,12 +166,10 @@ export function useTypingDone() {
   return progress >= total;
 }
 
-/** Raw access to the shared timeline (progress, total, seek, …). */
 export function useTypewriter() {
   return useContext(TypeCtx);
 }
 
-/** Full-width progress bar flush to the bottom of the viewport. Click/drag to scrub. */
 export function ProgressRail({ hidden }: { hidden?: boolean }) {
   const { progress, total, seek } = useContext(TypeCtx);
   const ref = useRef<HTMLDivElement>(null);
