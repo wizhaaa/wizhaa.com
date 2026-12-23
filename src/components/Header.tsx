@@ -9,6 +9,7 @@ const links = [
   { to: "/work", label: "Work", path: "~/work" },
   { to: "/info", label: "Info", path: "~/info" },
   { to: "/resume", label: "Resume", path: "~/resume" },
+  { to: "/connect", label: "Connect", path: "~/connect" },
 ];
 
 export default function Header() {
