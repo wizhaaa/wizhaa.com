@@ -80,7 +80,7 @@ function HpBox({ x, y, name, lv, hp, color }: { x: number; y: number; name: stri
 export function CamlBattle() {
   return (
     <svg className="term-scene" viewBox="0 0 320 180" shapeRendering="crispEdges" preserveAspectRatio="xMidYMid meet">
-      <rect width="320" height="180" fill="#f2efe3" />
+      <rect x="-200" width="720" height="180" fill="#f2efe3" />
       <ellipse cx="236" cy="78" rx="52" ry="9" fill="#d8d1b8" />
       <ellipse cx="78" cy="132" rx="62" ry="10" fill="#d8d1b8" />
       <Sprite map={DRAGON} x={200} y={18} px={4} />

@@ -906,7 +906,7 @@ html[data-theme="light"] .term-tab.is-on {
   margin-top: 10px;
   border-radius: 6px;
   border: 1px solid var(--line);
-  background: #f2efe3;
+  overflow: hidden;
   animation: line-in 0.35s ease 0.1s both;
 }
 

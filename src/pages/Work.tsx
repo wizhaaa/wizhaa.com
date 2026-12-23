@@ -1,7 +1,8 @@
 // Work: three layouts to compare — `ls` (terminal listing), `index` (editorial list), `grid` (image grid). Toggle with ?v=.
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router";
 import { CamlBattle } from "./CamlBattle";
+import { PupilScene, ZingScene } from "./PixelScenes";
 import { previews, shots } from "./workPreviews";
 import { Typed, TypewriterProvider, useStarted, useTypewriter, useTypingDone, type Segment } from "../components/Typewriter";
 
@@ -37,6 +38,12 @@ export default function Work() {
     </section>
   );
 }
+
+const SCENES: Record<string, { cmd: string; el: ReactNode }> = {
+  camlmon: { cmd: "dune exec ./camlmon.exe", el: <CamlBattle /> },
+  zing: { cmd: "zing groups --course CS2110", el: <ZingScene /> },
+  pupil: { cmd: "pupil match --subject math", el: <PupilScene /> },
+};
 
 const LS_CMD = "ls -la ~/projects";
 const LS_SEGMENTS: Segment[] = [
@@ -208,12 +215,13 @@ function LsBody() {
             <span className="term-tab term-new">+</span>
           </div>
           <div className="term-body" key={p.slug}>
-            {p.slug === "camlmon" ? (
+            {SCENES[p.slug] ? (
               <>
                 <div className="term-line">
-                  <span className="t-sigil">$ </span>dune exec ./camlmon.exe
+                  <span className="t-sigil">$ </span>
+                  {SCENES[p.slug].cmd}
                 </div>
-                <CamlBattle />
+                {SCENES[p.slug].el}
               </>
             ) : shots[p.slug] ? (
               <>
