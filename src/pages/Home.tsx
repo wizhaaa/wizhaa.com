@@ -1,6 +1,6 @@
 // Home: a typed terminal intro (see Typewriter) with an interactive `connect --linkedin` prompt.
 import { useEffect, useRef, useState } from "react";
-import { useSearchParams } from "react-router";
+import { Link, useNavigate, useSearchParams } from "react-router";
 import { ProgressRail, Typed, TypewriterProvider, useStarted, useTypingDone, type Segment } from "../components/Typewriter";
 import { useSeo } from "../components/useSeo";
 
@@ -8,7 +8,7 @@ const T = {
   cmd: "whoami",
   name: "Will Zhang",
   rest1: " is a developer",
-  rest2: ", engineer, & student based on the East Coast.",
+  rest2: ", engineer, & student.",
   now: "currently building governance for the cloud @ aws",
   degree: "BA Computer Science & Economics",
   school: "@Cornell University",
@@ -41,31 +41,99 @@ export default function Home() {
 }
 
 const LINKEDIN = "https://www.linkedin.com/in/notwz/";
-const MAX_INPUT = 10;
+
+const QUICK = [
+  { cmd: "ls", arg: "projects", to: "/work" },
+  { cmd: "cat", arg: "about.md", to: "/info" },
+  { cmd: "open", arg: "resume.pdf", to: "/resume" },
+  { cmd: "mail", arg: "will", to: "/connect" },
+];
+
+// Typed commands the prompt understands; the quick row's full forms plus short aliases.
+const COMMANDS: Record<string, string> = Object.fromEntries(
+  QUICK.flatMap((q) => [
+    [`${q.cmd} ${q.arg}`, q.to],
+    [q.cmd, q.to],
+    [q.to.slice(1), q.to],
+  ])
+    .concat([["ls ~/projects", "/work"], ["about", "/info"], ["email", "/connect"]])
+    .concat(
+      // `cd <dir>` and `cd ~/<dir>` for every page.
+      [["projects", "/work"], ["work", "/work"], ["info", "/info"], ["about", "/info"], ["resume", "/resume"], ["connect", "/connect"]].flatMap(
+        ([dir, to]) => [[`cd ${dir}`, to], [`cd ~/${dir}`, to], [`cd ${dir}/`, to]],
+      ),
+    ),
+);
+// The prompt starts prefilled with this; typing replaces it, backspace edits it.
+const DEFAULT_CMD = "connect --linkedin";
+const LINKEDIN_CMDS = new Set([DEFAULT_CMD, "linkedin", "connect linkedin"]);
+const MAX_INPUT = Math.max(DEFAULT_CMD.length, ...Object.keys(COMMANDS).map((k) => k.length));
+
+function QuickCommands({ active }: { active: boolean }) {
+  return (
+    <nav className={`quick pill-reveal ${active ? "is-in" : ""}`} aria-label="Quick commands">
+      <span className="quick-label">try:</span>
+      {QUICK.map((q) => (
+        <Link key={q.to} className="quick-cmd" to={q.to}>
+          {q.cmd} <span className="quick-arg">{q.arg}</span>
+        </Link>
+      ))}
+    </nav>
+  );
+}
 
 type Stage = "input" | "confirm" | "result";
 
 function ConnectPrompt({ active }: { active: boolean }) {
   const [input, setInput] = useState("");
+  const [edited, setEdited] = useState(false);
   const [answer, setAnswer] = useState("");
   const [stage, setStage] = useState<Stage>("input");
   const [result, setResult] = useState("");
   const fieldRef = useRef<HTMLInputElement>(null);
+  const navigate = useNavigate();
 
   const max = stage === "input" ? MAX_INPUT : 3;
   const value = stage === "input" ? input : answer;
-  const setValue = (v: string) => (stage === "input" ? setInput : setAnswer)(v.slice(0, max));
+  const setValue = (v: string) => {
+    if (stage === "input") {
+      setEdited(true);
+      setInput(v.slice(0, max));
+    } else setAnswer(v.slice(0, max));
+  };
+  // Backspace on the untouched prefill starts editing it instead of a blank line.
+  const backspace = () => setValue(stage === "input" && !edited ? DEFAULT_CMD.slice(0, -1) : value.slice(0, -1));
 
   const reset = () => {
     setStage("input");
     setInput("");
+    setEdited(false);
     setAnswer("");
     setResult("");
   };
 
   const submit = () => {
     if (stage === "input") {
-      setStage("confirm");
+      const cmd = edited ? input.trim().toLowerCase().replace(/\s+/g, " ") : DEFAULT_CMD;
+      if (!cmd) {
+        reset();
+        return;
+      }
+      if (LINKEDIN_CMDS.has(cmd)) {
+        setStage("confirm");
+        return;
+      }
+      const to = COMMANDS[cmd];
+      if (!to) {
+        setResult(`command not found: ${cmd.split(" ")[0]}`);
+        setStage("result");
+        fieldRef.current?.blur();
+        return;
+      }
+      setResult(`cd ~${to}…`);
+      setStage("result");
+      fieldRef.current?.blur();
+      setTimeout(() => navigate(to), 350);
       return;
     }
     if (stage !== "confirm") return;
@@ -98,7 +166,7 @@ function ConnectPrompt({ active }: { active: boolean }) {
         reset();
       } else if (e.key === "Backspace") {
         e.preventDefault();
-        setValue(value.slice(0, -1));
+        backspace();
       } else if (e.key.length === 1) {
         e.preventDefault();
         setValue(value + e.key);
@@ -118,17 +186,21 @@ function ConnectPrompt({ active }: { active: boolean }) {
   return (
     <div className={`cta cta-cmd-wrap pill-reveal ${active ? "is-in" : ""}`}>
       <div className="cta-line">
-        <a className="cta-cmd" href={LINKEDIN} target="_blank" rel="noreferrer">
-          <span className="cta-sigil">$</span> connect <span className="cta-flag">--linkedin</span>
-        </a>
+        {edited ? (
+          <span className="cta-sigil">$</span>
+        ) : (
+          <a className="cta-cmd" href={LINKEDIN} target="_blank" rel="noreferrer">
+            <span className="cta-sigil">$</span> connect <span className="cta-flag">--linkedin</span>
+          </a>
+        )}
         <label className="cta-field">
-          <span className="cta-input">{input}</span>
+          <span className="cta-input">{edited ? input : ""}</span>
           {caretOnLine && <span className="type-caret is-idle cta-caret" aria-hidden />}
           <input
             ref={fieldRef}
             className="cta-field-input"
             aria-label="Type a message, then press enter"
-            value={value}
+            value={stage === "input" && !edited ? "" : value}
             disabled={!active || stage === "result"}
             maxLength={max}
             autoComplete="off"
@@ -141,6 +213,9 @@ function ConnectPrompt({ active }: { active: boolean }) {
               if (e.key === "Enter") {
                 e.preventDefault();
                 submit();
+              } else if (e.key === "Backspace" && stage === "input" && !edited) {
+                e.preventDefault();
+                backspace();
               } else if (e.key === "Escape") {
                 reset();
               }
@@ -207,7 +282,10 @@ function HomeBody({ btn }: { btn: Btn }) {
         </p>
 
         {btn === "cmd" ? (
-          <ConnectPrompt active={done} />
+          <>
+            <ConnectPrompt active={done} />
+            <QuickCommands active={done} />
+          </>
         ) : (
           <a
             className={`${btn === "pill" ? "pill" : `cta cta-${btn}`} pill-reveal ${done ? "is-in" : ""}`}
