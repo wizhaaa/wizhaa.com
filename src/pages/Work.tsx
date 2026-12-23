@@ -1,7 +1,7 @@
 // Work: three layouts to compare — `ls` (terminal listing), `index` (editorial list), `grid` (image grid). Toggle with ?v=.
 import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
-import { Typed, TypewriterProvider, useStarted, useTypingDone, type Segment } from "../components/Typewriter";
+import { Typed, TypewriterProvider, useStarted, useTypewriter, useTypingDone, type Segment } from "../components/Typewriter";
 
 type Project = { name: string; slug: string; date: string; des: string; link: string; img: string };
 
@@ -39,10 +39,7 @@ export default function Work() {
 const LS_CMD = "ls -la ~/projects";
 const LS_SEGMENTS: Segment[] = [
   { id: "cmd", text: LS_CMD, pause: 300, slow: 1.6 },
-  ...projects.flatMap((p, i) => [
-    { id: `n${i}`, text: `${p.slug}/`, pause: i === 0 ? 250 : 90, slow: 0.45 },
-    { id: `d${i}`, text: p.des, slow: 0.22 },
-  ]),
+  ...projects.map((_, i) => ({ id: `r${i}`, text: " ", pause: i === 0 ? 250 : 130, slow: 2 })),
 ];
 
 function LsView() {
@@ -54,7 +51,8 @@ function LsView() {
 }
 
 function LsRow({ proj, i, sel, onSelect }: { proj: Project; i: number; sel: boolean; onSelect: () => void }) {
-  const started = useStarted(`n${i}`);
+  const { progress, starts } = useTypewriter();
+  const started = progress > starts[`r${i}`];
   return (
     <li className={started ? "is-in" : ""}>
       <a
@@ -67,8 +65,8 @@ function LsRow({ proj, i, sel, onSelect }: { proj: Project; i: number; sel: bool
       >
         <span className="ls-perm">drwxr-xr-x</span>
         <span className="ls-date">{proj.date}</span>
-        <Typed id={`n${i}`} text={`${proj.slug}/`} className="ls-name" />
-        <Typed id={`d${i}`} text={proj.des} className="ls-des" />
+        <span className="ls-name">{proj.slug}/</span>
+        <span className="ls-des">{proj.des}</span>
       </a>
     </li>
   );
@@ -76,7 +74,7 @@ function LsRow({ proj, i, sel, onSelect }: { proj: Project; i: number; sel: bool
 
 function LsBody() {
   const done = useTypingDone();
-  const cmdDone = useStarted("n0");
+  const cmdDone = useStarted("r0");
   const [sel, setSel] = useState(0);
   const p = projects[sel];
 
