@@ -1200,6 +1200,102 @@ html[data-theme="light"] .t-ok {
   color: var(--fg);
 }
 
+.info {
+  padding: clamp(8px, 2dvh, 24px) 0 clamp(24px, 5dvh, 56px);
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr);
+  gap: clamp(32px, 6vw, 112px);
+  align-items: start;
+}
+
+.info-main {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 3.5dvh, 32px);
+}
+
+.info-lede {
+  font-size: clamp(26px, 2.6vw, 38px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  max-width: 24ch;
+}
+
+.info-lede .accent {
+  color: var(--accent-text);
+}
+
+.info-body {
+  max-width: 60ch;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--fg-muted);
+}
+
+.info-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.r-btn.is-icon {
+  padding: 10px 12px;
+}
+
+.tl {
+  list-style: none;
+  border-left: 1px solid var(--line);
+  margin-left: 4px;
+}
+
+.tl-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 6.5em 1fr;
+  gap: 12px;
+  padding: 0 0 18px 20px;
+}
+
+.tl-row::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: 6px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1px solid var(--fg-muted);
+}
+
+.tl-row:first-child::before {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+
+.tl-when {
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  color: var(--fg-muted);
+  padding-top: 2px;
+}
+
+.tl-what {
+  display: flex;
+  flex-direction: column;
+  font-size: 15px;
+}
+
+.tl-where {
+  font-size: 13px;
+  color: var(--fg-muted);
+}
+
 .idx {
   flex: 1;
   display: flex;
@@ -1598,8 +1694,22 @@ html[data-theme="light"] .t-ok {
     z-index: 2;
   }
 
-  .resume {
+  .resume,
+  .info {
     padding-top: calc(clamp(8px, 2dvh, 24px) + 30px);
+  }
+
+  .info-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+
+  .info-lede {
+    font-size: 26px;
+  }
+
+  .info-body {
+    font-size: 15px;
   }
 
   .r-cmd {
@@ -1617,16 +1727,20 @@ html[data-theme="light"] .t-ok {
     display: contents;
   }
 
-  .r-main {
+  .resume .r-main {
     order: 4;
   }
 
-  .r-block {
+  .resume .r-block {
     order: 5;
   }
 
-  .r-block.is-edu {
+  .resume .r-block.is-edu {
     order: 3;
+  }
+
+  .info-links .r-btn.is-icon {
+    display: none;
   }
 
   .r-role-head {
