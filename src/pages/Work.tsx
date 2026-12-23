@@ -112,7 +112,7 @@ function LsBody() {
       if (now - last > 250) acc = 0;
       last = now;
       acc += e.deltaY;
-      if (Math.abs(acc) < 140 || now - lastStep < 260) return;
+      if (Math.abs(acc) < 112 || now - lastStep < 210) return;
       lastStep = now;
       const dir = Math.sign(acc);
       acc = 0;
