@@ -9,7 +9,7 @@ const now = [
 
 const timeline: [string, string, string][] = [
   ["2025 —", "Software Engineer", "Amazon Web Services"],
-  ["2024", "SWE Intern · CloudTrail Lake", "Amazon Web Services"],
+  ["2024", "SWE Intern · CloudTrail", "Amazon Web Services"],
   ["2024", "SWE Intern · risk analytics", "Millennium Management"],
   ["2023", "Research Assistant · NLP/FinTech", "Yonsei University"],
   ["2022 — 24", "President", "ACSU @ Cornell"],
