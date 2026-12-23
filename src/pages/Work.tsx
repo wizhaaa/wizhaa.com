@@ -7,12 +7,12 @@ import { Typed, TypewriterProvider, useStarted, useTypewriter, useTypingDone, ty
 type Project = { name: string; slug: string; date: string; des: string; link: string; img: string };
 
 const projects: Project[] = [
-  { name: "cornell reviews", slug: "cornell-reviews", date: "2024.oct", des: "hub for students to explore courses freely.", link: "https://www.cureviews.org/", img: "/cureviews.jpg" },
-  { name: "zing", slug: "zing", date: "2023.jan", des: "reimagining administration tools with automation.", link: "https://zing-lsc-prod.web.app/", img: "/lsc.jpg" },
-  { name: "pupil", slug: "pupil", date: "2022.may", des: "discovering untapped potential with students and mentors.", link: "https://getpupil.com/", img: "/pupil.jpg" },
-  { name: "camlmon", slug: "camlmon", date: "2022.mar", des: "recreating pokemon — a childhood classic.", link: "https://github.com/wizhaaa/camlmon", img: "/camlmon.jpg" },
-  { name: "d@c", slug: "design-at-cornell", date: "2022.jan", des: "home for all things design at cornell university.", link: "https://www.cudesign.io/", img: "/d@c.jpg" },
   { name: "china delight", slug: "china-delight", date: "2021.may", des: "a modern customer experience coupled with business-facing analytics.", link: "https://www.chinadelightmd.com/", img: "/chinad.jpg" },
+  { name: "cornell reviews", slug: "cornell-reviews", date: "2024.oct", des: "hub for students to explore courses freely.", link: "https://www.cureviews.org/", img: "/cureviews.jpg" },
+  { name: "camlmon", slug: "camlmon", date: "2022.mar", des: "recreating pokemon — a childhood classic.", link: "https://github.com/wizhaaa/camlmon", img: "/camlmon.jpg" },
+  { name: "pupil", slug: "pupil", date: "2022.may", des: "discovering untapped potential with students and mentors.", link: "https://getpupil.com/", img: "/pupil.jpg" },
+  { name: "zing", slug: "zing", date: "2023.jan", des: "reimagining administration tools with automation.", link: "https://zing-lsc-prod.web.app/", img: "/lsc.jpg" },
+  { name: "d@c", slug: "design-at-cornell", date: "2022.jan", des: "home for all things design at cornell university.", link: "https://www.cudesign.io/", img: "/d@c.jpg" },
 ];
 
 type View = "ls" | "index" | "grid";
