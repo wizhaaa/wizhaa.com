@@ -9,7 +9,7 @@
   --accent-soft: #9d9bff;
   --accent-text: #d9d8ff;
   --fg-strong: #ffffff;
-  --glow-cursor: rgb(91 88 255 / 0.035);
+  --glow-cursor: rgb(255 176 64 / 0.04);
   --glow-ombre: 0.24;
   --glow-rgb: 91 88 255;
   --glow-warm: 255 138 90;
@@ -32,7 +32,7 @@
   --accent-soft: #4f4be0;
   --accent-text: #3330c9;
   --fg-strong: #000000;
-  --glow-cursor: rgb(75 71 240 / 0.05);
+  --glow-cursor: rgb(214 138 24 / 0.08);
   --glow-ombre: 0.34;
   --glow-rgb: 58 50 214;
   --glow-warm: 232 108 48;
