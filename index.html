@@ -12,6 +12,14 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="preconnect" href="https://use.typekit.net" crossorigin />
     <link rel="stylesheet" href="https://use.typekit.net/yee2bjk.css" />
+    <script>
+      // set the theme before first paint (no flash). Default: dark.
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+        if (t === "light") document.querySelector('meta[name="theme-color"]').setAttribute("content", "#f4f2ee");
+      } catch (e) {}
+    </script>
     <title>Will Zhang</title>
   </head>
   <body>

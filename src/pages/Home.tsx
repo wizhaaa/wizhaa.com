@@ -258,7 +258,7 @@ function HomeBody({ btn }: { btn: Btn }) {
       </div>
 
       <div className="hero-stage">
-        <img className="memoji" src="/memoji.gif" alt="Will's memoji" draggable={false} />
+        <img className="memoji" src="/memoji.webp" alt="Will's memoji" draggable={false} />
       </div>
     </section>
   );
