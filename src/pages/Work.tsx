@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { CamlBattle } from "./CamlBattle";
+import { siteAscii } from "./siteAscii";
 import { previews, shots } from "./workPreviews";
 import { Typed, TypewriterProvider, useStarted, useTypewriter, useTypingDone, type Segment } from "../components/Typewriter";
 
@@ -171,6 +172,27 @@ function LsBody() {
                 </div>
                 <CamlBattle />
               </>
+            ) : siteAscii[p.slug] ? (
+              <>
+                <div className="term-line">
+                  <span className="t-sigil">$ </span>curl -s {new URL(p.link).host} | ascii
+                </div>
+                <pre className="term-ascii" style={{ ["--cols" as string]: siteAscii[p.slug].cols }}>
+                  {siteAscii[p.slug].lines.map((runs, r) => (
+                    <span key={r} className="term-ascii-row">
+                      {runs.map(([t, c], k) =>
+                        c ? (
+                          <span key={k} style={{ color: c }}>
+                            {t}
+                          </span>
+                        ) : (
+                          t
+                        ),
+                      )}
+                    </span>
+                  ))}
+                </pre>
+              </>
             ) : shots[p.slug] ? (
               <>
                 <div className="term-line">
@@ -181,7 +203,7 @@ function LsBody() {
             ) : (
               <>
                 {(previews[p.slug] ?? []).map((line, i) => (
-                  <div key={i} className={`term-line ${isBanner(line) ? "is-banner" : ""}`} style={{ animationDelay: `${i * 45}ms` }}>
+                  <div key={i} className="term-line" style={{ animationDelay: `${i * 45}ms` }}>
                     {line === "" ? "\u00a0" : line}
                   </div>
                 ))}
@@ -204,10 +226,6 @@ function LsBody() {
       <SideRail sel={sel} shown={done} onSelect={setSel} />
     </div>
   );
-}
-
-function isBanner(line: unknown) {
-  return typeof line === "object" && line !== null && (line as { type?: unknown }).type === "svg";
 }
 
 function SideRail({ sel, shown, onSelect }: { sel: number; shown: boolean; onSelect: (i: number) => void }) {

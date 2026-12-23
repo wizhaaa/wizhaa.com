@@ -12,47 +12,6 @@ const P = ({ children }: { children: ReactNode }) => (
   </>
 );
 
-function banner(lines: string[]): ReactNode[] {
-  const W = 6;
-  const H = 7;
-  const cols = Math.max(...lines.map((l) => l.length));
-  const cells: [number, number][] = [];
-  lines.forEach((l, r) => [...l].forEach((ch, c) => ch === "█" && cells.push([c, r])));
-  return [
-    <svg
-      className="t-banner"
-      viewBox={`0 0 ${cols * W + 3} ${lines.length * H + 3}`}
-      shapeRendering="crispEdges"
-      aria-hidden
-    >
-      {cells.map(([c, r]) => (
-        <rect key={`s${c}-${r}`} className="t-banner-shadow" x={c * W + 2.5} y={r * H + 2.5} width={W} height={H} />
-      ))}
-      {cells.map(([c, r]) => (
-        <rect key={`f${c}-${r}`} className="t-banner-fill" x={c * W} y={r * H} width={W} height={H} />
-      ))}
-    </svg>,
-  ];
-}
-
-const ZING = [
-  " ███████╗██╗███╗   ██╗ ██████╗ ",
-  " ╚══███╔╝██║████╗  ██║██╔════╝ ",
-  "   ███╔╝ ██║██╔██╗ ██║██║  ███╗",
-  "  ███╔╝  ██║██║╚██╗██║██║   ██║",
-  " ███████╗██║██║ ╚████║╚██████╔╝",
-  " ╚══════╝╚═╝╚═╝  ╚═══╝ ╚═════╝ ",
-];
-
-const PUPIL = [
-  " ██████╗ ██╗   ██╗██████╗ ██╗██╗     ",
-  " ██╔══██╗██║   ██║██╔══██╗██║██║     ",
-  " ██████╔╝██║   ██║██████╔╝██║██║     ",
-  " ██╔═══╝ ██║   ██║██╔═══╝ ██║██║     ",
-  " ██║     ╚██████╔╝██║     ██║███████╗",
-  " ╚═╝      ╚═════╝ ╚═╝     ╚═╝╚══════╝",
-];
-
 export const shots: Record<string, { url: string; src: string }> = {
   "cornell-reviews": { url: "cureviews.org", src: "/shots/cureviews.webp" },
   "china-delight": { url: "chinadelightmd.com", src: "/shots/chinad.webp" },
@@ -78,40 +37,6 @@ export const previews: Record<string, ReactNode[]> = {
     "",
     <D>“hard, but the best class i've taken.”</D>,
     <D>“start the psets early. seriously.”</D>,
-  ],
-  zing: [
-    <P>zing groups --course CS2110</P>,
-    ...banner(ZING),
-    "",
-    <>
-      <D>students</D>{"          "}<D>groups</D>
-    </>,
-    <>
-      <W>● ● ● ● ● ●</W>{"  "}<D>──▶</D>{"  "}<A>[●●●●]</A> <A>[●●●●]</A>
-    </>,
-    <>
-      <W>● ● ● ● ● ●</W>{"  "}<D>──▶</D>{"  "}<A>[●●●●]</A> <A>[●●●●]</A>
-    </>,
-    <>
-      <G>✓</G> matched by schedule · <D>no spreadsheets</D>
-    </>,
-  ],
-  pupil: [
-    <P>pupil match --subject math</P>,
-    ...banner(PUPIL),
-    "",
-    <>
-      {"  "}student <W>●</W>
-      <D>─────────────</D>
-      <A>●</A> mentor
-    </>,
-    <>
-      {"  "}<D>match</D> <A>●●●●</A>
-      <D>○</D>{"  "}<D>calculus · weekly · virtual</D>
-    </>,
-    <>
-      <W>›</W> request intro? <D>[Y/n]</D>
-    </>,
   ],
   camlmon: [
     <P>dune exec ./camlmon.exe</P>,
