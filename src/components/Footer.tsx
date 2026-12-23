@@ -38,11 +38,11 @@ export default function Footer() {
     <footer className="footer">
       <span className="footer-copy">made by will</span>
       <span className="footer-time">
-        <span>
-          NYC/DC <Clock value={myTime} />
+        <span className="footer-zone">
+          <span className="footer-label">NYC/DC</span> <Clock value={myTime} />
         </span>
-        <span>
-          YOUR TIME <Clock value={yourTime} />
+        <span className="footer-zone">
+          <span className="footer-label">YOUR TIME</span> <Clock value={yourTime} />
         </span>
       </span>
       <div className="footer-icons">

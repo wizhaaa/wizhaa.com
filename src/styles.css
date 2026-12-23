@@ -2178,6 +2178,14 @@ html[data-theme="light"] .cx-body {
     display: none;
   }
 
+  .footer-label {
+    display: block;
+  }
+
+  .footer-zone {
+    white-space: nowrap;
+  }
+
   .ls {
     grid-template-columns: minmax(0, 1fr);
     align-content: start;
