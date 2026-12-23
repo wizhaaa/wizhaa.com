@@ -12,6 +12,11 @@ const P = ({ children }: { children: ReactNode }) => (
   </>
 );
 
+export const shots: Record<string, { url: string; src: string }> = {
+  "cornell-reviews": { url: "cureviews.org", src: "/shots/cureviews.webp" },
+  "china-delight": { url: "chinadelightmd.com", src: "/shots/chinad.webp" },
+};
+
 export const previews: Record<string, ReactNode[]> = {
   "cornell-reviews": [
     <P>cureviews search "CS 3110"</P>,
