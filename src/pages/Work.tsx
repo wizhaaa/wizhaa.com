@@ -1,7 +1,7 @@
 // Work: three layouts to compare — `ls` (terminal listing), `index` (editorial list), `grid` (image grid). Toggle with ?v=.
 import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
-import { ProgressRail, Typed, TypewriterProvider, useStarted, useTypingDone, type Segment } from "../components/Typewriter";
+import { Typed, TypewriterProvider, useStarted, useTypingDone, type Segment } from "../components/Typewriter";
 
 type Project = { name: string; slug: string; date: string; des: string; link: string; img: string };
 
@@ -47,7 +47,7 @@ const LS_SEGMENTS: Segment[] = [
 
 function LsView() {
   return (
-    <TypewriterProvider segments={LS_SEGMENTS} speed={24.2}>
+    <TypewriterProvider segments={LS_SEGMENTS} speed={24.2} scrub={false}>
       <LsBody />
     </TypewriterProvider>
   );
@@ -94,8 +94,26 @@ function LsBody() {
         window.open(projects[sel].link, "_blank", "noopener,noreferrer");
       }
     };
+    let acc = 0;
+    let last = 0;
+    let lastStep = 0;
+    const onWheel = (e: WheelEvent) => {
+      const now = performance.now();
+      if (now - last > 250) acc = 0;
+      last = now;
+      acc += e.deltaY;
+      if (Math.abs(acc) < 40 || now - lastStep < 180) return;
+      lastStep = now;
+      const dir = Math.sign(acc);
+      acc = 0;
+      setSel((s) => Math.max(0, Math.min(projects.length - 1, s + dir)));
+    };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("wheel", onWheel, { passive: true });
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("wheel", onWheel);
+    };
   }, [done, sel]);
 
   return (
@@ -116,7 +134,7 @@ function LsBody() {
         </ul>
 
         <p className={`ls-help ${done ? "is-in" : ""}`}>
-          <span className="ls-help-keys">↑↓ select · ↵ open · </span>
+          <span className="ls-help-keys">scroll / ↑↓ select · ↵ open · </span>
           {projects.length} projects
         </p>
       </div>
@@ -131,8 +149,6 @@ function LsBody() {
           <span className="cta-sigil">$</span> open {p.slug} <span className="cta-flag">↗</span>
         </p>
       </aside>
-
-      <ProgressRail hidden={done} />
     </div>
   );
 }

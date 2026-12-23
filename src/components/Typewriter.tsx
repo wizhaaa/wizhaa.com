@@ -39,11 +39,13 @@ export function TypewriterProvider({
   segments,
   speed,
   onDone,
+  scrub = true,
   children,
 }: {
   segments: Segment[];
   speed: number;
   onDone?: () => void;
+  scrub?: boolean;
   children: ReactNode;
 }) {
   const reduced = useMemo(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches, []);
@@ -106,6 +108,10 @@ export function TypewriterProvider({
     const onWheel = (e: WheelEvent) => {
       const scroller = e.target instanceof Element ? e.target.closest(".main") : null;
       if (scroller && scroller.scrollHeight > scroller.clientHeight) return;
+      if (!scrub) {
+        if (typing()) setProgressRaw(total);
+        return;
+      }
       acc += e.deltaY;
       const step = Math.trunc(acc / 12);
       if (step) {
@@ -121,8 +127,7 @@ export function TypewriterProvider({
       window.removeEventListener("pointerdown", onDown);
       window.removeEventListener("wheel", onWheel);
     };
-
-  }, [total]);
+  }, [total, scrub]);
 
   return (
     <TypeCtx.Provider value={{ progress, starts, total, paused, rate, setPaused, cycleRate, seek }}>
