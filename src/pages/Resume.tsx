@@ -12,7 +12,7 @@ const experience: Role[] = [
     points: [
       "Launched Mycroft, the new foundational ingestion and storage layer for all events, sustaining peak **2.1B events/min** across all commercial AWS regions. Re-architected onto Iceberg/S3 Tables with Parquet + ZSTD, replacing the legacy store and cutting storage **81%** (542 PB → 102 PB) and compute **76%** (~59K → ~14K vCPUs).",
       "Built a high-throughput distributed pipeline to backfill historical API event data into customer log destinations, scaling to **2B events/day** via multi-stage SQS/DynamoDB worker fan-out and ORC-based chunked delivery.",
-      "Developing an enterprise compliance governance platform that automates assessments across **100+** frameworks (SOC 2, ISO 27001, FedRAMP) through continuous resource discovery, automated evidence collection, multi-cloud integrations, and an LLM-powered compliance assistant on Amazon Bedrock and AgentCore.",
+      "Launched AWS Assurance, a new compliance governance service unveiled at **re:Invent**, automating assessments across **100+** frameworks (SOC 2, ISO 27001, FedRAMP) through continuous resource discovery, automated evidence collection, and an LLM-powered compliance assistant on Amazon Bedrock and AgentCore. Built the AWS Organizations integration, extending org-wide onboarding and assessments to **thousands of accounts**.",
     ],
   },
   {
