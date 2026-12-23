@@ -1,6 +1,7 @@
-// Work: two layouts to compare — `ls` (terminal listing) and `index` (editorial list). Toggle with ?v=.
+// Work: three layouts to compare — `ls` (terminal listing), `index` (editorial list), `grid` (image grid). Toggle with ?v=.
 import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
+import { ProgressRail, Typed, TypewriterProvider, useStarted, useTypingDone, type Segment } from "../components/Typewriter";
 
 type Project = { name: string; slug: string; date: string; des: string; link: string; img: string };
 
@@ -13,40 +14,69 @@ const projects: Project[] = [
   { name: "china delight", slug: "china-delight", date: "2021.may", des: "a modern customer experience coupled with business-facing analytics.", link: "https://www.chinadelightmd.com/", img: "/chinad.jpg" },
 ];
 
-type View = "ls" | "index";
+type View = "ls" | "index" | "grid";
+const VIEWS: View[] = ["ls", "index", "grid"];
 
 export default function Work() {
   const [params, setParams] = useSearchParams();
-  const view: View = params.get("v") === "index" ? "index" : "ls";
+  const view: View = VIEWS.find((v) => v === params.get("v")) ?? "ls";
 
   return (
     <section className={`work2 work2-${view}`}>
       <nav className="view-toggle" aria-label="Layout">
         <span>view:</span>
-        {(["ls", "index"] as const).map((v) => (
+        {VIEWS.map((v) => (
           <button key={v} type="button" className={v === view ? "is-on" : ""} onClick={() => setParams(v === "ls" ? {} : { v })}>
             {v}
           </button>
         ))}
       </nav>
-      {view === "ls" ? <LsView /> : <IndexView />}
+      {view === "ls" ? <LsView /> : view === "index" ? <IndexView /> : <GridView />}
     </section>
   );
 }
 
-function useTyped(text: string, speed = 45, delay = 250) {
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const [n, setN] = useState(reduced ? text.length : 0);
-  useEffect(() => {
-    if (n >= text.length) return;
-    const id = setTimeout(() => setN((v) => v + 1), n === 0 ? delay : speed);
-    return () => clearTimeout(id);
-  }, [n, text, speed, delay]);
-  return { shown: text.slice(0, n), done: n >= text.length };
-}
+const LS_CMD = "ls -la ~/projects";
+const LS_SEGMENTS: Segment[] = [
+  { id: "cmd", text: LS_CMD, pause: 300, slow: 1.6 },
+  ...projects.flatMap((p, i) => [
+    { id: `n${i}`, text: `${p.slug}/`, pause: i === 0 ? 250 : 90, slow: 0.45 },
+    { id: `d${i}`, text: p.des, slow: 0.22 },
+  ]),
+];
 
 function LsView() {
-  const { shown, done } = useTyped("ls -la ~/projects");
+  return (
+    <TypewriterProvider segments={LS_SEGMENTS} speed={24.2}>
+      <LsBody />
+    </TypewriterProvider>
+  );
+}
+
+function LsRow({ proj, i, sel, onSelect }: { proj: Project; i: number; sel: boolean; onSelect: () => void }) {
+  const started = useStarted(`n${i}`);
+  return (
+    <li className={started ? "is-in" : ""}>
+      <a
+        href={proj.link}
+        target="_blank"
+        rel="noreferrer"
+        className={`ls-row ${sel ? "is-sel" : ""}`}
+        onMouseEnter={onSelect}
+        onFocus={onSelect}
+      >
+        <span className="ls-perm">drwxr-xr-x</span>
+        <span className="ls-date">{proj.date}</span>
+        <Typed id={`n${i}`} text={`${proj.slug}/`} className="ls-name" />
+        <Typed id={`d${i}`} text={proj.des} className="ls-des" />
+      </a>
+    </li>
+  );
+}
+
+function LsBody() {
+  const done = useTypingDone();
+  const cmdDone = useStarted("n0");
   const [sel, setSel] = useState(0);
   const p = projects[sel];
 
@@ -75,28 +105,13 @@ function LsView() {
           <span className="prompt-user">will@wizhaa</span>
           <span className="prompt-path">:~/.</span>
           <span className="prompt-sigil"> $ </span>
-          <span className="prompt-cmd">{shown}</span>
-          {!done && <span className="type-caret" />}
+          <Typed id="cmd" text={LS_CMD} className="prompt-cmd" />
         </p>
 
-        <p className={`ls-total ${done ? "is-in" : ""}`}>total {projects.length}</p>
+        <p className={`ls-total ${cmdDone ? "is-in" : ""}`}>total {projects.length}</p>
         <ul className="ls-rows">
           {projects.map((proj, i) => (
-            <li key={proj.slug} className={done ? "is-in" : ""} style={{ transitionDelay: `${i * 60}ms` }}>
-              <a
-                href={proj.link}
-                target="_blank"
-                rel="noreferrer"
-                className={`ls-row ${i === sel ? "is-sel" : ""}`}
-                onMouseEnter={() => setSel(i)}
-                onFocus={() => setSel(i)}
-              >
-                <span className="ls-perm">drwxr-xr-x</span>
-                <span className="ls-date">{proj.date}</span>
-                <span className="ls-name">{proj.slug}/</span>
-                <span className="ls-des">{proj.des}</span>
-              </a>
-            </li>
+            <LsRow key={proj.slug} proj={proj} i={i} sel={done && i === sel} onSelect={() => setSel(i)} />
           ))}
         </ul>
 
@@ -116,6 +131,8 @@ function LsView() {
           <span className="cta-sigil">$</span> open {p.slug} <span className="cta-flag">↗</span>
         </p>
       </aside>
+
+      <ProgressRail hidden={done} />
     </div>
   );
 }
@@ -192,6 +209,43 @@ function IndexView() {
           github
         </a>
       </p>
+    </div>
+  );
+}
+
+function GridView() {
+  const [hover, setHover] = useState<number | null>(null);
+  return (
+    <div className="grid">
+      <header className="grid-head">
+        <span className="prompt-user">~/projects</span>
+        <span className="grid-glob">/*.jpg</span>
+        <span className="idx-count">({String(projects.length).padStart(2, "0")})</span>
+      </header>
+      <ul className={`grid-cards ${hover !== null ? "has-hover" : ""}`} onMouseLeave={() => setHover(null)}>
+        {projects.map((proj, i) => (
+          <li key={proj.slug} style={{ animationDelay: `${i * 60}ms` }}>
+            <a
+              className={`grid-card ${hover === i ? "is-hover" : ""}`}
+              href={proj.link}
+              target="_blank"
+              rel="noreferrer"
+              onMouseEnter={() => setHover(i)}
+              onFocus={() => setHover(i)}
+              onBlur={() => setHover(null)}
+            >
+              <div className="grid-thumb">
+                <img src={proj.img} alt="" loading="lazy" />
+              </div>
+              <div className="grid-meta">
+                <span className="grid-name serif">{proj.name}</span>
+                <span className="grid-date">{proj.date}</span>
+              </div>
+              <p className="grid-des">{proj.des}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
