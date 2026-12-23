@@ -49,14 +49,6 @@ export default function Info() {
             products students actually use. Based on the East Coast, between NYC and DC.
           </p>
 
-          <div className="r-block">
-            <h2 className="r-h">now</h2>
-            <ul className="r-points">
-              {now.map((n) => (
-                <li key={n}>{n}</li>
-              ))}
-            </ul>
-          </div>
 
           <div className="info-links">
             <Link className="r-btn is-primary" to="/work">
@@ -74,6 +66,14 @@ export default function Info() {
         </div>
 
         <aside className="info-side">
+          <div className="r-block info-now">
+            <h2 className="r-h">now</h2>
+            <ul className="r-points">
+              {now.map((n) => (
+                <li key={n}>{n}</li>
+              ))}
+            </ul>
+          </div>
           <h2 className="r-h">timeline</h2>
           <ol className="tl">
             {timeline.map(([when, what, where]) => (
