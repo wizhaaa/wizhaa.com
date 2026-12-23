@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { FOOTER_SLOT_ID } from "../components/Footer";
 import { useSearchParams } from "react-router";
 import GlowField from "../components/GlowField";
 import { Typed, TypewriterControls, TypewriterProvider, useStarted, useTypingDone, type Segment } from "../components/Typewriter";
@@ -173,6 +175,29 @@ function ConnectPrompt({ active }: { active: boolean }) {
   );
 }
 
+/**
+ * While the intro plays, the playback controls sit in a gap in the middle of
+ * the footer's top line. When it finishes they fade out, unmount, and the
+ * line closes back up (the footer animates the gap to 0).
+ */
+function FooterControls({ done }: { done: boolean }) {
+  const [slot, setSlot] = useState<HTMLElement | null>(null);
+  const [mounted, setMounted] = useState(!done);
+
+  useEffect(() => setSlot(document.getElementById(FOOTER_SLOT_ID)), []);
+  useEffect(() => {
+    if (!done) {
+      setMounted(true);
+      return;
+    }
+    const id = setTimeout(() => setMounted(false), 450); // let the fade finish first
+    return () => clearTimeout(id);
+  }, [done]);
+
+  if (!slot || !mounted) return null;
+  return createPortal(<TypewriterControls className={done ? "is-leaving" : ""} />, slot);
+}
+
 /** Connect-button experiments: ?btn=cmd (default) | ghost | pill (original). */
 type Btn = "cmd" | "ghost" | "pill";
 
@@ -189,8 +214,8 @@ function HomeBody({ btn }: { btn: Btn }) {
             click or press any key to skip<span className="skip-scrub"> · scroll to scrub</span>
           </span>
         </p>
-        <TypewriterControls />
       </div>
+      <FooterControls done={done} />
       <div className="hero-copy info-copy">
         <p className="prompt">
           <span className="prompt-user">will@wizhaa</span>
