@@ -476,6 +476,109 @@ summary {
   box-shadow: 0 0 6px var(--accent);
 }
 
+/* --- edge progress rails (?bar=bottom | side) --- */
+.tw-rail {
+  position: fixed;
+  z-index: 20;
+  touch-action: none;
+  transition: opacity 0.5s ease;
+  animation: fade 0.8s ease 0.6s both;
+}
+
+.tw-rail.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tw-rail > span {
+  position: absolute;
+  pointer-events: none;
+}
+
+.tw-rail-track {
+  background: var(--line);
+}
+
+.tw-rail-fill {
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+
+.tw-rail-thumb {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-text);
+  box-shadow: 0 0 6px var(--accent);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.tw-rail:hover .tw-rail-thumb,
+.tw-rail:focus-visible .tw-rail-thumb {
+  opacity: 1;
+}
+
+/* flush to the bottom edge, full width */
+.tw-rail-bottom {
+  left: 0;
+  right: 0;
+  bottom: env(safe-area-inset-bottom);
+  height: 14px; /* generous hit area; the visible bar is 2px */
+}
+
+.tw-rail-bottom .tw-rail-track,
+.tw-rail-bottom .tw-rail-fill {
+  left: 0;
+  bottom: 0;
+  height: 2px;
+}
+
+.tw-rail-bottom .tw-rail-track {
+  right: 0;
+}
+
+.tw-rail-bottom .tw-rail-fill {
+  width: var(--pct);
+}
+
+.tw-rail-bottom .tw-rail-thumb {
+  left: var(--pct);
+  bottom: -2.5px;
+  transform: translateX(-50%);
+}
+
+/* thin vertical rail on the right edge */
+.tw-rail-side {
+  top: 50%;
+  right: max(6px, env(safe-area-inset-right));
+  width: 14px;
+  height: 40dvh;
+  transform: translateY(-50%);
+}
+
+.tw-rail-side .tw-rail-track,
+.tw-rail-side .tw-rail-fill {
+  top: 0;
+  left: 50%;
+  width: 1.5px;
+  transform: translateX(-50%);
+}
+
+.tw-rail-side .tw-rail-track {
+  bottom: 0;
+}
+
+.tw-rail-side .tw-rail-fill {
+  height: var(--pct);
+}
+
+.tw-rail-side .tw-rail-thumb {
+  top: var(--pct);
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
 /* phones: no room under the connect line once the intro is done */
 @media (max-width: 820px) {
   .skip-scrub {

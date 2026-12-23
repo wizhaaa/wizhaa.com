@@ -91,7 +91,9 @@ export function TypewriterProvider({
     const inControls = (t: EventTarget | null) => t instanceof Element && !!t.closest(CONTROLS_SELECTOR);
     const typing = () => progressRef.current < total;
     const onKey = (e: KeyboardEvent) => {
-      if (!typing() || e.metaKey || e.ctrlKey || e.altKey || inControls(e.target)) return;
+      if (!typing() || e.metaKey || e.ctrlKey || e.altKey) return;
+      // a focused control keeps its own Space/arrow behaviour; every other key still skips
+      if (inControls(e.target) && [" ", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
       if (e.key === " ") {
         e.preventDefault();
         setPaused((p) => !p);
@@ -170,6 +172,53 @@ export function useStarted(id: string) {
 export function useTypingDone() {
   const { progress, total } = useContext(TypeCtx);
   return progress >= total;
+}
+
+/** Raw access to the shared timeline (progress, total, seek, …). */
+export function useTypewriter() {
+  return useContext(TypeCtx);
+}
+
+/**
+ * Edge-mounted progress rail. `bottom` = full-width bar flush to the bottom of
+ * the viewport; `side` = thin vertical rail on the right edge. Click/drag to scrub.
+ */
+export function ProgressRail({ orientation, hidden }: { orientation: "bottom" | "side"; hidden?: boolean }) {
+  const { progress, total, seek } = useContext(TypeCtx);
+  const ref = useRef<HTMLDivElement>(null);
+  const pct = total ? (Math.min(progress, total) / total) * 100 : 100;
+
+  const seekFromPointer = (e: React.PointerEvent) => {
+    const r = ref.current!.getBoundingClientRect();
+    const t = orientation === "bottom" ? (e.clientX - r.left) / r.width : (e.clientY - r.top) / r.height;
+    seek(Math.max(0, Math.min(1, t)) * total);
+  };
+
+  return (
+    <div
+      ref={ref}
+      className={`tw-rail tw-rail-${orientation} ${hidden ? "is-leaving" : ""}`}
+      data-tw-controls
+      role="slider"
+      aria-label="Scrub intro"
+      aria-valuemin={0}
+      aria-valuemax={total}
+      aria-valuenow={Math.min(progress, total)}
+      tabIndex={hidden ? -1 : 0}
+      onPointerDown={(e) => {
+        e.currentTarget.setPointerCapture(e.pointerId);
+        seekFromPointer(e);
+      }}
+      onPointerMove={(e) => {
+        if (e.currentTarget.hasPointerCapture(e.pointerId)) seekFromPointer(e);
+      }}
+      style={{ "--pct": `${pct}%` } as React.CSSProperties}
+    >
+      <span className="tw-rail-track" />
+      <span className="tw-rail-fill" />
+      <span className="tw-rail-thumb" />
+    </div>
+  );
 }
 
 /** Scrub bar for the intro: shows progress, drag to scrub. */

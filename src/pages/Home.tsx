@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import { FOOTER_SLOT_ID } from "../components/Footer";
 import { useSearchParams } from "react-router";
 import GlowField from "../components/GlowField";
-import { Typed, TypewriterControls, TypewriterProvider, useStarted, useTypingDone, type Segment } from "../components/Typewriter";
+import { ProgressRail, Typed, TypewriterControls, TypewriterProvider, useStarted, useTypingDone, type Segment } from "../components/Typewriter";
 
 const T = {
   cmd: "whoami",
@@ -31,12 +31,14 @@ export default function Home() {
   const [params] = useSearchParams();
   const speed = Number(params.get("speed")) || 24.2; // ms per char
   const btn = (params.get("btn") ?? "cmd") as Btn;
+  /** progress-bar experiments: ?bar=footer (default) | bottom | side */
+  const bar = (params.get("bar") ?? "footer") as Bar;
 
   return (
     <>
       <GlowField />
       <TypewriterProvider segments={SEGMENTS} speed={speed}>
-        <HomeBody btn={btn} />
+        <HomeBody btn={btn} bar={bar} />
       </TypewriterProvider>
     </>
   );
@@ -201,7 +203,9 @@ function FooterControls({ done }: { done: boolean }) {
 /** Connect-button experiments: ?btn=cmd (default) | ghost | pill (original). */
 type Btn = "cmd" | "ghost" | "pill";
 
-function HomeBody({ btn }: { btn: Btn }) {
+type Bar = "footer" | "bottom" | "side";
+
+function HomeBody({ btn, bar }: { btn: Btn; bar: Bar }) {
   const nowStarted = useStarted("now");
   const done = useTypingDone();
 
@@ -215,7 +219,7 @@ function HomeBody({ btn }: { btn: Btn }) {
           </span>
         </p>
       </div>
-      <FooterControls done={done} />
+      {bar === "footer" ? <FooterControls done={done} /> : <ProgressRail orientation={bar} hidden={done} />}
       <div className="hero-copy info-copy">
         <p className="prompt">
           <span className="prompt-user">will@wizhaa</span>
