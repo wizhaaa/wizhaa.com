@@ -1665,20 +1665,50 @@ html[data-theme="light"] .t-ok {
   color: var(--accent-soft);
 }
 
-.soon {
-  margin: auto;
+.nf {
+  padding: clamp(8px, 2dvh, 24px) 0;
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+}
+
+.nf .r-cmd {
+  margin-bottom: 6px;
+}
+
+.nf-err {
+  font-size: 13px;
+  color: var(--accent-warm);
+}
+
+.nf-path {
+  color: var(--fg);
+}
+
+.nf-code {
+  margin: clamp(24px, 6dvh, 64px) 0 8px;
+  font-family: inherit;
+  font-size: clamp(88px, 16vw, 220px);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: var(--fg);
+  text-shadow: 0 0 40px rgb(var(--glow-rgb) / 0.35);
+}
+
+.nf-sub {
+  font-size: 14px;
+  color: var(--fg-muted);
+  margin-bottom: 20px;
+}
+
+.nf-links {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 24px;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 28px;
 }
 
-.soon h1 {
-  font-size: clamp(40px, 8vw, 96px);
-}
-
-.soon .pill {
-  align-self: center;
+.nf-prompt {
+  font-size: 13px;
 }
 
 .footer {
@@ -1758,7 +1788,8 @@ html[data-theme="light"] .t-ok {
   }
 
   .resume,
-  .info {
+  .info,
+  .nf {
     padding-top: calc(clamp(8px, 2dvh, 24px) + 30px);
   }
 
