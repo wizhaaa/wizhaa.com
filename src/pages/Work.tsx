@@ -2,7 +2,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { CamlBattle } from "./CamlBattle";
-import { siteAscii } from "./siteAscii";
 import { previews, shots } from "./workPreviews";
 import { Typed, TypewriterProvider, useStarted, useTypewriter, useTypingDone, type Segment } from "../components/Typewriter";
 
@@ -127,6 +126,49 @@ function LsBody() {
     };
   }, [done, sel]);
 
+  useEffect(() => {
+    if (!done) return;
+    let touchY: number | null = null;
+    let dragged = false;
+    const STEP = 44;
+    const onTouchStart = (e: TouchEvent) => {
+      touchY = e.touches[0].clientY;
+      dragged = false;
+    };
+    const onTouchMove = (e: TouchEvent) => {
+      if (touchY === null) return;
+      const dy = touchY - e.touches[0].clientY;
+      if (!dragged && Math.abs(dy) < 10) return;
+      dragged = true;
+      e.preventDefault();
+      if (Math.abs(dy) >= STEP) {
+        const dir = Math.sign(dy);
+        touchY -= dir * STEP;
+        setSel((s) => Math.max(0, Math.min(projects.length - 1, s + dir)));
+      }
+    };
+    const onTouchEnd = () => {
+      touchY = null;
+    };
+    const onClickCapture = (e: MouseEvent) => {
+      if (dragged) {
+        e.preventDefault();
+        e.stopPropagation();
+        dragged = false;
+      }
+    };
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: false });
+    window.addEventListener("touchend", onTouchEnd);
+    window.addEventListener("click", onClickCapture, true);
+    return () => {
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("touchend", onTouchEnd);
+      window.removeEventListener("click", onClickCapture, true);
+    };
+  }, [done]);
+
   return (
     <div className="ls">
       <div className="ls-term">
@@ -146,6 +188,7 @@ function LsBody() {
 
         <p className={`ls-help ${done ? "is-in" : ""}`}>
           <span className="ls-help-keys">scroll / ↑↓ select · ↵ open · </span>
+          <span className="ls-help-touch">drag to browse · tap again to open · </span>
           {projects.length} projects
         </p>
       </div>
@@ -172,33 +215,12 @@ function LsBody() {
                 </div>
                 <CamlBattle />
               </>
-            ) : siteAscii[p.slug] ? (
-              <>
-                <div className="term-line">
-                  <span className="t-sigil">$ </span>curl -s {new URL(p.link).host} | ascii
-                </div>
-                <pre className="term-ascii" style={{ ["--cols" as string]: siteAscii[p.slug].cols }}>
-                  {siteAscii[p.slug].lines.map((runs, r) => (
-                    <span key={r} className="term-ascii-row">
-                      {runs.map(([t, c], k) =>
-                        c ? (
-                          <span key={k} style={{ color: c }}>
-                            {t}
-                          </span>
-                        ) : (
-                          t
-                        ),
-                      )}
-                    </span>
-                  ))}
-                </pre>
-              </>
             ) : shots[p.slug] ? (
               <>
                 <div className="term-line">
                   <span className="t-sigil">$ </span>open https://{shots[p.slug].url}
                 </div>
-                <img className="term-shot" src={shots[p.slug].src} alt="" />
+                <img className={`term-shot ${shots[p.slug].pixel ? "is-pixel" : ""}`} src={shots[p.slug].src} alt="" />
               </>
             ) : (
               <>

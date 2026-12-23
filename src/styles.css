@@ -899,30 +899,8 @@ html[data-theme="light"] .term-tab.is-on {
   animation: line-in 0.2s ease both;
 }
 
-.term-body:has(.term-ascii) {
-  display: flex;
-  flex-direction: column;
-  container-type: inline-size;
-}
-
-.term-ascii {
-  flex: 1;
-  min-height: 0;
-  margin: 10px 0 0;
-  overflow: hidden;
-  font-family: Menlo, Monaco, "DejaVu Sans Mono", monospace;
-  font-size: calc(100cqw / var(--cols) / 0.602);
-  line-height: 1;
-  letter-spacing: 0;
-  animation: line-in 0.35s ease 0.1s both;
-}
-
-.term-ascii-row {
-  display: block;
-}
-
-html[data-theme="light"] .term-ascii {
-  filter: brightness(0.55) saturate(1.3);
+.term-shot.is-pixel {
+  image-rendering: pixelated;
 }
 
 .term-scene {
@@ -993,6 +971,10 @@ html[data-theme="light"] .t-ok {
 
 .ls-preview-cap a {
   color: inherit;
+}
+
+.ls-help-touch {
+  display: none;
 }
 
 .cap-des {
@@ -1535,8 +1517,13 @@ html[data-theme="light"] .t-ok {
     white-space: nowrap;
   }
 
-  .ls-preview-cap .cap-des {
+  .ls-preview-cap .cap-des,
+  .ls-help-touch {
     display: inline;
+  }
+
+  .ls {
+    overscroll-behavior: none;
   }
 
   .idx {
