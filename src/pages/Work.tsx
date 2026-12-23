@@ -1,6 +1,7 @@
 // Work: three layouts to compare — `ls` (terminal listing), `index` (editorial list), `grid` (image grid). Toggle with ?v=.
 import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
+import { CamlBattle } from "./CamlBattle";
 import { previews, shots } from "./workPreviews";
 import { Typed, TypewriterProvider, useStarted, useTypewriter, useTypingDone, type Segment } from "../components/Typewriter";
 
@@ -153,7 +154,14 @@ function LsBody() {
             <span className="term-tab term-new">+</span>
           </div>
           <div className="term-body" key={p.slug}>
-            {shots[p.slug] ? (
+            {p.slug === "camlmon" ? (
+              <>
+                <div className="term-line">
+                  <span className="t-sigil">$ </span>dune exec ./camlmon.exe
+                </div>
+                <CamlBattle />
+              </>
+            ) : shots[p.slug] ? (
               <>
                 <div className="term-line">
                   <span className="t-sigil">$ </span>open https://{shots[p.slug].url}

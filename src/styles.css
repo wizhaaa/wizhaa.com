@@ -889,13 +889,25 @@ html[data-theme="light"] .term-tab.is-on {
   color: var(--fg);
 }
 
-.term-body:has(.term-shot) {
+.term-body:has(.term-shot),
+.term-body:has(.term-scene) {
   display: flex;
   flex-direction: column;
 }
 
 .term-line {
   animation: line-in 0.2s ease both;
+}
+
+.term-scene {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  margin-top: 10px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: #f2efe3;
+  animation: line-in 0.35s ease 0.1s both;
 }
 
 .term-shot {
