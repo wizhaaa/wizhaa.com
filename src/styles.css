@@ -1217,7 +1217,6 @@ html[data-theme="light"] .t-ok {
   border-radius: 10px;
   overflow: hidden;
   border: 1px solid var(--line);
-  box-shadow: 0 20px 60px rgb(0 0 0 / 0.3);
 }
 
 .info-photo img {
