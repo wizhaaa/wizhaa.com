@@ -965,6 +965,76 @@ summary {
   opacity: 1;
 }
 
+.side-rail {
+  position: fixed;
+  z-index: 20;
+  right: clamp(14px, 1.6vw, 24px);
+  top: 50%;
+  height: 36dvh;
+  width: 24px;
+  transform: translateY(-50%);
+  touch-action: none;
+  cursor: var(--cursor-aim, pointer);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.side-rail.is-in {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.side-rail > span {
+  position: absolute;
+  left: 50%;
+  pointer-events: none;
+}
+
+.side-rail-track,
+.side-rail-fill {
+  top: 0;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 1px;
+}
+
+.side-rail-track {
+  bottom: 0;
+  background: var(--line);
+}
+
+.side-rail-fill {
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  transition: height 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.side-rail-tick {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1px solid var(--fg-muted);
+  transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.side-rail-tick.is-on {
+  background: var(--accent-text);
+  border-color: var(--accent);
+  box-shadow: 0 0 6px var(--accent);
+}
+
+.side-rail-label {
+  top: calc(100% + 14px);
+  transform: translateX(-50%);
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  color: var(--fg-muted);
+  white-space: nowrap;
+}
+
 .grid {
   flex: 1;
   display: flex;
@@ -1302,6 +1372,10 @@ summary {
   }
 
   .idx-thumb {
+    display: none;
+  }
+
+  .side-rail {
     display: none;
   }
 

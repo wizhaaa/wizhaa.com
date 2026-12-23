@@ -100,7 +100,7 @@ function LsBody() {
       if (now - last > 250) acc = 0;
       last = now;
       acc += e.deltaY;
-      if (Math.abs(acc) < 40 || now - lastStep < 180) return;
+      if (Math.abs(acc) < 140 || now - lastStep < 260) return;
       lastStep = now;
       const dir = Math.sign(acc);
       acc = 0;
@@ -147,6 +147,48 @@ function LsBody() {
           <span className="cta-sigil">$</span> open {p.slug} <span className="cta-flag">↗</span>
         </p>
       </aside>
+
+      <SideRail sel={sel} shown={done} onSelect={setSel} />
+    </div>
+  );
+}
+
+function SideRail({ sel, shown, onSelect }: { sel: number; shown: boolean; onSelect: (i: number) => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const pick = (y: number) => {
+    const r = ref.current?.getBoundingClientRect();
+    if (!r) return;
+    const t = Math.max(0, Math.min(1, (y - r.top) / r.height));
+    onSelect(Math.round(t * (projects.length - 1)));
+  };
+  const pct = (sel / (projects.length - 1)) * 100;
+  return (
+    <div
+      ref={ref}
+      className={`side-rail ${shown ? "is-in" : ""}`}
+      role="slider"
+      aria-label="Project"
+      aria-valuemin={1}
+      aria-valuemax={projects.length}
+      aria-valuenow={sel + 1}
+      aria-valuetext={projects[sel].name}
+      tabIndex={-1}
+      onPointerDown={(e) => {
+        e.currentTarget.setPointerCapture(e.pointerId);
+        pick(e.clientY);
+      }}
+      onPointerMove={(e) => {
+        if (e.currentTarget.hasPointerCapture(e.pointerId)) pick(e.clientY);
+      }}
+    >
+      <span className="side-rail-track" />
+      <span className="side-rail-fill" style={{ height: `${pct}%` }} />
+      {projects.map((p, i) => (
+        <span key={p.slug} className={`side-rail-tick ${i <= sel ? "is-on" : ""}`} style={{ top: `${(i / (projects.length - 1)) * 100}%` }} />
+      ))}
+      <span className="side-rail-label">
+        {String(sel + 1).padStart(2, "0")}/{String(projects.length).padStart(2, "0")}
+      </span>
     </div>
   );
 }
