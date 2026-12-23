@@ -1,6 +1,7 @@
 // Work: three layouts to compare — `ls` (terminal listing), `index` (editorial list), `grid` (image grid). Toggle with ?v=.
 import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
+import { previews } from "./workPreviews";
 import { Typed, TypewriterProvider, useStarted, useTypewriter, useTypingDone, type Segment } from "../components/Typewriter";
 
 type Project = { name: string; slug: string; date: string; des: string; link: string; img: string };
@@ -138,10 +139,30 @@ function LsBody() {
       </div>
 
       <aside className={`ls-preview ${done ? "is-in" : ""}`} aria-hidden>
-        <div className="ls-preview-frame">
-          {projects.map((proj, i) => (
-            <img key={proj.slug} src={proj.img} alt="" className={i === sel ? "is-on" : ""} />
-          ))}
+        <div className="term">
+          <div className="term-bar">
+            <span className="term-dots">
+              <i />
+              <i />
+              <i />
+            </span>
+            <span className="term-tab">~/projects</span>
+            <span className="term-tab is-on" key={p.slug}>
+              {p.slug}
+            </span>
+            <span className="term-tab term-new">+</span>
+          </div>
+          <div className="term-body" key={p.slug}>
+            {(previews[p.slug] ?? []).map((line, i) => (
+              <div key={i} className="term-line" style={{ animationDelay: `${i * 45}ms` }}>
+                {line === "" ? "\u00a0" : line}
+              </div>
+            ))}
+            <div className="term-line" style={{ animationDelay: `${(previews[p.slug]?.length ?? 0) * 45}ms` }}>
+              <span className="t-sigil">$ </span>
+              <span className="type-caret" />
+            </div>
+          </div>
         </div>
         <p className="ls-preview-cap">
           <span className="cta-sigil">$</span> open {p.slug} <span className="cta-flag">↗</span>
