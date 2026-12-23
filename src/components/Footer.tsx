@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { FiGithub, FiInstagram, FiLinkedin, FiSend } from "react-icons/fi";
 
-const socials = [
+export const socials = [
   { href: "https://www.linkedin.com/in/notwz/", label: "LinkedIn", Icon: FiLinkedin },
   { href: "https://github.com/wizhaaa", label: "GitHub", Icon: FiGithub },
   { href: "https://www.instagram.com/notwillzhang/", label: "Instagram", Icon: FiInstagram },

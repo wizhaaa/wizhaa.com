@@ -201,7 +201,8 @@ summary {
   box-shadow: 0 0 8px var(--accent);
 }
 
-.menu-btn {
+.menu-btn,
+.sheet {
   display: none;
 }
 
@@ -1368,36 +1369,131 @@ html[data-theme="light"] .t-ok {
   }
 
   .nav {
-    position: absolute;
-    top: 100%;
-    right: 0;
-    flex-direction: column;
-    gap: 4px;
-    min-width: 180px;
-    padding: 10px;
-    border-radius: 14px;
-    background: var(--bg-raised);
-    border: 1px solid var(--line);
-    box-shadow: 0 16px 40px rgb(0 0 0 / 0.35);
-    opacity: 0;
-    transform: translateY(-8px);
-    pointer-events: none;
-    transition: opacity 0.2s, transform 0.2s;
+    display: none;
   }
 
-  .nav.is-open {
+  .menu-btn {
+    position: relative;
+    z-index: 2;
+  }
+
+  .brand {
+    position: relative;
+    z-index: 2;
+  }
+
+  .sheet {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    padding: calc(clamp(64px, 10dvh, 96px) + 12px) clamp(20px, 5vw, 40px) calc(24px + env(safe-area-inset-bottom));
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(18px) saturate(1.2);
+    -webkit-backdrop-filter: blur(18px) saturate(1.2);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+  }
+
+  .sheet.is-open {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.25s ease;
+  }
+
+  .sheet-cmd {
+    font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+    font-size: 13px;
+    margin-bottom: 18px;
+  }
+
+  .sheet-links {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--line);
+  }
+
+  .sheet-link {
+    display: grid;
+    grid-template-columns: 2.4em 1fr auto;
+    align-items: baseline;
+    padding: clamp(14px, 2.6dvh, 22px) 4px;
+    border-bottom: 1px solid var(--line);
+    color: var(--fg);
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.2s;
+  }
+
+  .sheet.is-open .sheet-link {
     opacity: 1;
     transform: none;
-    pointer-events: auto;
   }
 
-  .nav a {
-    padding: 10px 12px;
-    font-size: 17px;
+  .sheet-num,
+  .sheet-path {
+    font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    color: var(--fg-muted);
   }
 
-  .nav a.active::after {
-    display: none;
+  .sheet-label {
+    font-size: clamp(34px, 10vw, 48px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .sheet-link.active .sheet-label {
+    color: var(--accent-text);
+  }
+
+  .sheet-link.active .sheet-num {
+    color: var(--accent);
+  }
+
+  .sheet-link.active .sheet-path::before {
+    content: "● ";
+    color: var(--accent);
+  }
+
+  .sheet-foot {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .sheet.is-open .sheet-foot {
+    opacity: 1;
+  }
+
+  .sheet-theme {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border: 0;
+    background: none;
+    color: var(--fg-muted);
+    font: 13px ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+  }
+
+  .sheet-theme .brand-dot {
+    width: 14px;
+    height: 14px;
+  }
+
+  .sheet-socials {
+    display: flex;
+    gap: 22px;
+  }
+
+  .sheet-socials a {
+    color: var(--fg-muted);
   }
 
   .hero {
