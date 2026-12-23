@@ -2,7 +2,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router";
 import { CamlBattle } from "./CamlBattle";
-import { PupilScene, ZingScene } from "./PixelScenes";
 import { previews, shots } from "./workPreviews";
 import { Typed, TypewriterProvider, useStarted, useTypewriter, useTypingDone, type Segment } from "../components/Typewriter";
 
@@ -41,8 +40,6 @@ export default function Work() {
 
 const SCENES: Record<string, { cmd: string; el: ReactNode }> = {
   camlmon: { cmd: "dune exec ./camlmon.exe", el: <CamlBattle /> },
-  zing: { cmd: "zing groups --course CS2110", el: <ZingScene /> },
-  pupil: { cmd: "pupil match --subject math", el: <PupilScene /> },
 };
 
 const LS_CMD = "ls -la ~/projects";
