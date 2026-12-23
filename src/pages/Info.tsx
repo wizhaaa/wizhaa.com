@@ -70,20 +70,10 @@ export default function Info() {
           </div>
         </div>
 
-        <aside className="info-side">
-          <h2 className="r-h">timeline</h2>
-          <ol className="tl">
-            {timeline.map(([when, what, where]) => (
-              <li key={when + where} className="tl-row">
-                <span className="tl-when">{when}</span>
-                <span className="tl-what">
-                  {what}
-                  <span className="tl-where">{where}</span>
-                </span>
-              </li>
-            ))}
-          </ol>
-
+        <div className="info-mid">
+          <figure className="info-photo">
+            <img src="/me.webp" alt="Will crouching in a grassy field next to a grazing white horse" width={900} height={1200} />
+          </figure>
           <h2 className="r-h info-h">off the clock</h2>
           <p className="r-tags">
             {offline.map((o) => (
@@ -101,6 +91,22 @@ export default function Info() {
               </div>
             ))}
           </dl>
+        </div>
+
+        <aside className="info-side">
+          <h2 className="r-h">timeline</h2>
+          <ol className="tl">
+            {timeline.map(([when, what, where]) => (
+              <li key={when + where} className="tl-row">
+                <span className="tl-when">{when}</span>
+                <span className="tl-what">
+                  {what}
+                  <span className="tl-where">{where}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+
         </aside>
       </div>
     </section>
