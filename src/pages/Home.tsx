@@ -1,9 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
-import { FOOTER_SLOT_ID } from "../components/Footer";
 import { useSearchParams } from "react-router";
 import GlowField from "../components/GlowField";
-import { ProgressRail, Typed, TypewriterControls, TypewriterProvider, useStarted, useTypingDone, type Segment } from "../components/Typewriter";
+import { ProgressRail, Typed, TypewriterProvider, useStarted, useTypingDone, type Segment } from "../components/Typewriter";
 
 const T = {
   cmd: "whoami",
@@ -31,14 +29,12 @@ export default function Home() {
   const [params] = useSearchParams();
   const speed = Number(params.get("speed")) || 24.2; // ms per char
   const btn = (params.get("btn") ?? "cmd") as Btn;
-  /** progress-bar experiments: ?bar=footer (default) | bottom | side */
-  const bar = (params.get("bar") ?? "footer") as Bar;
 
   return (
     <>
       <GlowField />
       <TypewriterProvider segments={SEGMENTS} speed={speed}>
-        <HomeBody btn={btn} bar={bar} />
+        <HomeBody btn={btn} />
       </TypewriterProvider>
     </>
   );
@@ -177,35 +173,10 @@ function ConnectPrompt({ active }: { active: boolean }) {
   );
 }
 
-/**
- * While the intro plays, the playback controls sit in a gap in the middle of
- * the footer's top line. When it finishes they fade out, unmount, and the
- * line closes back up (the footer animates the gap to 0).
- */
-function FooterControls({ done }: { done: boolean }) {
-  const [slot, setSlot] = useState<HTMLElement | null>(null);
-  const [mounted, setMounted] = useState(!done);
-
-  useEffect(() => setSlot(document.getElementById(FOOTER_SLOT_ID)), []);
-  useEffect(() => {
-    if (!done) {
-      setMounted(true);
-      return;
-    }
-    const id = setTimeout(() => setMounted(false), 450); // let the fade finish first
-    return () => clearTimeout(id);
-  }, [done]);
-
-  if (!slot || !mounted) return null;
-  return createPortal(<TypewriterControls className={done ? "is-leaving" : ""} />, slot);
-}
-
 /** Connect-button experiments: ?btn=cmd (default) | ghost | pill (original). */
 type Btn = "cmd" | "ghost" | "pill";
 
-type Bar = "footer" | "bottom" | "side";
-
-function HomeBody({ btn, bar }: { btn: Btn; bar: Bar }) {
+function HomeBody({ btn }: { btn: Btn }) {
   const nowStarted = useStarted("now");
   const done = useTypingDone();
 
@@ -219,7 +190,7 @@ function HomeBody({ btn, bar }: { btn: Btn; bar: Bar }) {
           </span>
         </p>
       </div>
-      {bar === "footer" ? <FooterControls done={done} /> : <ProgressRail orientation={bar} hidden={done} />}
+      <ProgressRail hidden={done} />
       <div className="hero-copy info-copy">
         <p className="prompt">
           <span className="prompt-user">will@wizhaa</span>

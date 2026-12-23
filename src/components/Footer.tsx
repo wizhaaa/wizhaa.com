@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { FiGithub, FiInstagram, FiLinkedin, FiSend } from "react-icons/fi";
 
 const socials = [
@@ -34,27 +34,10 @@ function useTimes() {
   return t;
 }
 
-/** Slot in the middle of the footer's top line. Pages can portal into it (see Home). */
-export const FOOTER_SLOT_ID = "footer-line-slot";
-
 export default function Footer() {
   const [myTime, yourTime] = useTimes();
-  const footerRef = useRef<HTMLElement>(null);
-  const slotRef = useRef<HTMLDivElement>(null);
-
-  // The top line gets a gap exactly as wide as whatever is in the slot (0 = solid line).
-  useEffect(() => {
-    const slot = slotRef.current;
-    const footer = footerRef.current;
-    if (!slot || !footer) return;
-    const ro = new ResizeObserver(() => footer.style.setProperty("--line-gap", `${slot.offsetWidth}px`));
-    ro.observe(slot);
-    return () => ro.disconnect();
-  }, []);
-
   return (
-    <footer className="footer" ref={footerRef}>
-      <div className="footer-slot" id={FOOTER_SLOT_ID} ref={slotRef} />
+    <footer className="footer">
       <span className="footer-copy">made by will</span>
       <span className="footer-time">
         <span>

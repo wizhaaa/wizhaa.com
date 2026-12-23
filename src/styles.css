@@ -406,77 +406,7 @@ summary {
   opacity: 0;
 }
 
-.tw-controls {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px 8px;
-  border: 0;
-  background: transparent;
-  font-size: 12px;
-  opacity: 0.7;
-  transition: opacity 0.3s;
-}
-
-.tw-controls:hover,
-.tw-controls:focus-within {
-  opacity: 1;
-}
-
-.tw-controls button {
-  min-width: 26px;
-  height: 24px;
-  padding: 0 4px;
-  border-radius: 6px;
-  color: var(--fg-muted);
-  transition: color 0.2s, background 0.2s;
-}
-
-.tw-controls button:hover,
-.tw-controls button:focus-visible {
-  color: var(--fg);
-  background: rgb(255 255 255 / 0.06);
-}
-
-.tw-controls .tw-play {
-  color: var(--accent-soft);
-}
-
-.tw-controls .tw-rate {
-  min-width: 34px;
-  font-variant-numeric: tabular-nums;
-}
-
-.tw-scrub {
-  appearance: none;
-  -webkit-appearance: none;
-  width: clamp(120px, 16vw, 200px);
-  height: 1.5px;
-  margin: 0;
-  border-radius: 2px;
-  background: linear-gradient(to right, var(--accent) var(--pct, 0%), var(--line) var(--pct, 0%));
-  outline: none;
-}
-
-.tw-scrub::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent-text);
-  box-shadow: 0 0 6px var(--accent);
-}
-
-.tw-scrub::-moz-range-thumb {
-  width: 7px;
-  height: 7px;
-  border: 0;
-  border-radius: 50%;
-  background: var(--accent-text);
-  box-shadow: 0 0 6px var(--accent);
-}
-
-/* --- edge progress rails (?bar=bottom | side) --- */
+/* --- intro progress bar, flush to the bottom edge --- */
 .tw-rail {
   position: fixed;
   z-index: 20;
@@ -520,63 +450,34 @@ summary {
 }
 
 /* flush to the bottom edge, full width */
-.tw-rail-bottom {
+.tw-rail {
   left: 0;
   right: 0;
   bottom: env(safe-area-inset-bottom);
-  height: 14px; /* generous hit area; the visible bar is 2px */
+  height: 16px; /* generous hit area; the visible bar is 4px */
 }
 
-.tw-rail-bottom .tw-rail-track,
-.tw-rail-bottom .tw-rail-fill {
+.tw-rail .tw-rail-track,
+.tw-rail .tw-rail-fill {
   left: 0;
   bottom: 0;
-  height: 2px;
+  height: 4px;
 }
 
-.tw-rail-bottom .tw-rail-track {
+.tw-rail .tw-rail-track {
   right: 0;
 }
 
-.tw-rail-bottom .tw-rail-fill {
+.tw-rail .tw-rail-fill {
   width: var(--pct);
 }
 
-.tw-rail-bottom .tw-rail-thumb {
+.tw-rail .tw-rail-thumb {
   left: var(--pct);
   bottom: -2.5px;
+  width: 9px;
+  height: 9px;
   transform: translateX(-50%);
-}
-
-/* thin vertical rail on the right edge */
-.tw-rail-side {
-  top: 50%;
-  right: max(6px, env(safe-area-inset-right));
-  width: 14px;
-  height: 40dvh;
-  transform: translateY(-50%);
-}
-
-.tw-rail-side .tw-rail-track,
-.tw-rail-side .tw-rail-fill {
-  top: 0;
-  left: 50%;
-  width: 1.5px;
-  transform: translateX(-50%);
-}
-
-.tw-rail-side .tw-rail-track {
-  bottom: 0;
-}
-
-.tw-rail-side .tw-rail-fill {
-  height: var(--pct);
-}
-
-.tw-rail-side .tw-rail-thumb {
-  top: var(--pct);
-  left: 50%;
-  transform: translate(-50%, -50%);
 }
 
 /* phones: no room under the connect line once the intro is done */
@@ -861,12 +762,6 @@ summary {
 }
 
 /* ---------------- footer ---------------- */
-@property --line-gap {
-  syntax: "<length>";
-  inherits: true;
-  initial-value: 0px;
-}
-
 .footer {
   position: relative;
   display: flex;
@@ -874,45 +769,10 @@ summary {
   justify-content: space-between;
   gap: 16px;
   height: clamp(52px, 8dvh, 72px);
-  transition: --line-gap 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  border-top: 1px solid var(--line);
   font-size: 12px;
   letter-spacing: 0.06em;
   color: var(--fg-muted);
-}
-
-/* top line, drawn with a gap in the middle for .footer-slot content */
-.footer::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  pointer-events: none;
-  background: linear-gradient(
-    to right,
-    var(--line) calc(50% - var(--line-gap) / 2),
-    transparent calc(50% - var(--line-gap) / 2) calc(50% + var(--line-gap) / 2),
-    var(--line) calc(50% + var(--line-gap) / 2)
-  );
-}
-
-.footer-slot {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  z-index: 2;
-  transform: translate(-50%, -50%);
-}
-
-.footer-slot .tw-controls {
-  padding: 0 8px; /* small breath before the line resumes */
-  transition: opacity 0.4s ease;
-}
-
-.footer-slot .tw-controls.is-leaving {
-  opacity: 0;
-  pointer-events: none;
 }
 
 .footer-time {

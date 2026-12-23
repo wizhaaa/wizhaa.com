@@ -179,25 +179,22 @@ export function useTypewriter() {
   return useContext(TypeCtx);
 }
 
-/**
- * Edge-mounted progress rail. `bottom` = full-width bar flush to the bottom of
- * the viewport; `side` = thin vertical rail on the right edge. Click/drag to scrub.
- */
-export function ProgressRail({ orientation, hidden }: { orientation: "bottom" | "side"; hidden?: boolean }) {
+/** Full-width progress bar flush to the bottom of the viewport. Click/drag to scrub. */
+export function ProgressRail({ hidden }: { hidden?: boolean }) {
   const { progress, total, seek } = useContext(TypeCtx);
   const ref = useRef<HTMLDivElement>(null);
   const pct = total ? (Math.min(progress, total) / total) * 100 : 100;
 
   const seekFromPointer = (e: React.PointerEvent) => {
     const r = ref.current!.getBoundingClientRect();
-    const t = orientation === "bottom" ? (e.clientX - r.left) / r.width : (e.clientY - r.top) / r.height;
+    const t = (e.clientX - r.left) / r.width;
     seek(Math.max(0, Math.min(1, t)) * total);
   };
 
   return (
     <div
       ref={ref}
-      className={`tw-rail tw-rail-${orientation} ${hidden ? "is-leaving" : ""}`}
+      className={`tw-rail ${hidden ? "is-leaving" : ""}`}
       data-tw-controls
       role="slider"
       aria-label="Scrub intro"
@@ -217,26 +214,6 @@ export function ProgressRail({ orientation, hidden }: { orientation: "bottom" | 
       <span className="tw-rail-track" />
       <span className="tw-rail-fill" />
       <span className="tw-rail-thumb" />
-    </div>
-  );
-}
-
-/** Scrub bar for the intro: shows progress, drag to scrub. */
-export function TypewriterControls({ className = "" }: { className?: string }) {
-  const { progress, total, seek } = useContext(TypeCtx);
-  const pct = total ? (Math.min(progress, total) / total) * 100 : 100;
-  return (
-    <div className={`tw-controls ${className}`} data-tw-controls>
-      <input
-        className="tw-scrub"
-        type="range"
-        min={0}
-        max={total}
-        value={Math.min(progress, total)}
-        onChange={(e) => seek(Number(e.target.value))}
-        aria-label="Scrub intro"
-        style={{ "--pct": `${pct}%` } as React.CSSProperties}
-      />
     </div>
   );
 }
