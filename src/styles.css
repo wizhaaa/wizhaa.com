@@ -1625,6 +1625,10 @@ html[data-theme="light"] .t-ok {
     order: 5;
   }
 
+  .r-block.is-edu {
+    order: 3;
+  }
+
   .r-role-head {
     flex-direction: column;
     gap: 4px;

@@ -152,7 +152,7 @@ export default function Resume() {
             </a>
           </div>
 
-          <div className="r-block">
+          <div className="r-block is-edu">
             <h2 className="r-h">education</h2>
             <p className="r-edu">
               <strong>Cornell University</strong>
