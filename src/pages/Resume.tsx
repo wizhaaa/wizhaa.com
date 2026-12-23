@@ -131,6 +131,7 @@ export default function Resume() {
         <span className="prompt-path">:~/.</span>
         <span className="prompt-sigil"> $ </span>
         <span className="prompt-cmd">cat resume.md</span>
+        <span className="type-caret is-idle prompt-caret" />
       </p>
 
       <div className="r-grid">

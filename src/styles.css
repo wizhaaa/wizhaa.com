@@ -357,6 +357,10 @@ summary {
   background: var(--fg);
 }
 
+.prompt-caret {
+  margin-left: 1ch;
+}
+
 .type-caret.is-idle::after {
   animation: blink 1s steps(1, end) infinite;
 }
@@ -1206,7 +1210,7 @@ html[data-theme="light"] .t-ok {
 
 .info-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(300px, 1fr);
+  grid-template-columns: minmax(0, 0.88fr) minmax(300px, 1fr);
   gap: clamp(28px, 4vw, 64px);
   align-items: start;
 }

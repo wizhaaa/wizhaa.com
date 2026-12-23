@@ -181,6 +181,7 @@ function LsBody() {
           <span className="prompt-path">:~/.</span>
           <span className="prompt-sigil"> $ </span>
           <Typed id="cmd" text={LS_CMD} className="prompt-cmd" />
+          {done && <span className="type-caret is-idle prompt-caret" />}
         </p>
 
         <p className={`ls-total ${cmdDone ? "is-in" : ""}`}>total {projects.length}</p>

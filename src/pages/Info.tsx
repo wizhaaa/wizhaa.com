@@ -4,7 +4,6 @@ import { socials } from "../components/Footer";
 
 const now = [
   "shipping AWS Assurance — multi-cloud compliance, launched at re:Invent",
-  "rebuilding this site (you're looking at it)",
 ];
 
 const offline = ["editing videos", "the gym", "gaming", "tv"];
@@ -32,6 +31,7 @@ export default function Info() {
         <span className="prompt-path">:~/.</span>
         <span className="prompt-sigil"> $ </span>
         <span className="prompt-cmd">cat about.txt</span>
+        <span className="type-caret is-idle prompt-caret" />
       </p>
 
       <div className="info-grid">
