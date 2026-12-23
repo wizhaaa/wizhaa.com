@@ -54,6 +54,7 @@ function LsView() {
 
 function LsRow({ proj, i, sel, onSelect }: { proj: Project; i: number; sel: boolean; onSelect: () => void }) {
   const { progress, starts } = useTypewriter();
+  const wasSel = useRef(false);
   const started = progress > starts[`r${i}`];
   return (
     <li className={started ? "is-in" : ""}>
@@ -64,6 +65,15 @@ function LsRow({ proj, i, sel, onSelect }: { proj: Project; i: number; sel: bool
         className={`ls-row ${sel ? "is-sel" : ""}`}
         onMouseEnter={onSelect}
         onFocus={onSelect}
+        onPointerDown={() => {
+          wasSel.current = sel;
+        }}
+        onClick={(e) => {
+          if (!wasSel.current && window.matchMedia("(hover: none)").matches) {
+            e.preventDefault();
+            onSelect();
+          }
+        }}
       >
         <span className="ls-perm">drwxr-xr-x</span>
         <span className="ls-date">{proj.date}</span>
@@ -139,7 +149,7 @@ function LsBody() {
         </p>
       </div>
 
-      <aside className={`ls-preview ${done ? "is-in" : ""}`} aria-hidden>
+      <aside className={`ls-preview ${done ? "is-in" : ""}`}>
         <div className="term">
           <div className="term-bar">
             <span className="term-dots">
@@ -184,7 +194,10 @@ function LsBody() {
           </div>
         </div>
         <p className="ls-preview-cap">
-          <span className="cta-sigil">$</span> open {p.slug} <span className="cta-flag">↗</span>
+          <a href={p.link} target="_blank" rel="noreferrer">
+            <span className="cta-sigil">$</span> open {p.slug} <span className="cta-flag">↗</span>
+          </a>
+          <span className="cap-des"> · {p.des}</span>
         </p>
       </aside>
 
