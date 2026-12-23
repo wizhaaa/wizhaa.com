@@ -159,9 +159,9 @@ function SideRail({ sel, shown, onSelect }: { sel: number; shown: boolean; onSel
     const r = ref.current?.getBoundingClientRect();
     if (!r) return;
     const t = Math.max(0, Math.min(1, (y - r.top) / r.height));
-    onSelect(Math.round(t * (projects.length - 1)));
+    onSelect(Math.min(projects.length - 1, Math.floor(t * projects.length)));
   };
-  const pct = (sel / (projects.length - 1)) * 100;
+  const pct = ((sel + 1) / projects.length) * 100;
   return (
     <div
       ref={ref}
@@ -183,12 +183,7 @@ function SideRail({ sel, shown, onSelect }: { sel: number; shown: boolean; onSel
     >
       <span className="side-rail-track" />
       <span className="side-rail-fill" style={{ height: `${pct}%` }} />
-      {projects.map((p, i) => (
-        <span key={p.slug} className={`side-rail-tick ${i <= sel ? "is-on" : ""}`} style={{ top: `${(i / (projects.length - 1)) * 100}%` }} />
-      ))}
-      <span className="side-rail-label">
-        {String(sel + 1).padStart(2, "0")}/{String(projects.length).padStart(2, "0")}
-      </span>
+      <span className="side-rail-thumb" style={{ top: `${pct}%` }} />
     </div>
   );
 }
