@@ -1,7 +1,6 @@
 // Home: a typed terminal intro (see Typewriter) with an interactive `connect --linkedin` prompt.
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
-import GlowField from "../components/GlowField";
 import { ProgressRail, Typed, TypewriterProvider, useStarted, useTypingDone, type Segment } from "../components/Typewriter";
 
 const T = {
@@ -32,7 +31,6 @@ export default function Home() {
 
   return (
     <>
-      <GlowField />
       <TypewriterProvider segments={SEGMENTS} speed={speed}>
         <HomeBody btn={btn} />
       </TypewriterProvider>
