@@ -56,7 +56,7 @@ const COMMANDS: Record<string, string> = Object.fromEntries(
     [q.cmd, q.to],
     [q.to.slice(1), q.to],
   ])
-    .concat([["ls ~/projects", "/work"], ["about", "/info"], ["email", "/connect"]])
+    .concat([["projects", "/work"], ["ls ~/projects", "/work"], ["about", "/info"], ["email", "/connect"]])
     .concat(
       // `cd <dir>` and `cd ~/<dir>` for every page.
       [["projects", "/work"], ["work", "/work"], ["info", "/info"], ["about", "/info"], ["resume", "/resume"], ["connect", "/connect"]].flatMap(
@@ -67,6 +67,18 @@ const COMMANDS: Record<string, string> = Object.fromEntries(
 // The prompt starts prefilled with this; typing replaces it, backspace edits it.
 const DEFAULT_CMD = "connect --linkedin";
 const LINKEDIN_CMDS = new Set([DEFAULT_CMD, "linkedin", "connect linkedin"]);
+// Ghost-text completions, in priority order (first prefix match wins).
+const SUGGEST = [
+  ...QUICK.map((q) => `${q.cmd} ${q.arg}`),
+  "cd projects", "cd work", "cd info", "cd resume", "cd connect",
+  "projects", "work", "info", "about", "resume", DEFAULT_CMD, "linkedin", "email",
+];
+const suggest = (typed: string) => {
+  const t = typed.toLowerCase();
+  if (!t.trim()) return "";
+  const hit = SUGGEST.find((c) => c.startsWith(t) && c.length > t.length);
+  return hit ? hit.slice(t.length) : "";
+};
 const MAX_INPUT = Math.max(DEFAULT_CMD.length, ...Object.keys(COMMANDS).map((k) => k.length));
 
 function QuickCommands({ active }: { active: boolean }) {
@@ -102,7 +114,14 @@ function ConnectPrompt({ active }: { active: boolean }) {
     } else setAnswer(v.slice(0, max));
   };
   // Backspace on the untouched prefill starts editing it instead of a blank line.
-  const backspace = () => setValue(stage === "input" && !edited ? DEFAULT_CMD.slice(0, -1) : value.slice(0, -1));
+  const ghost = stage === "input" && edited ? suggest(input) : "";
+  // Tab / → accepts the ghost completion; returns whether it did.
+  const complete = () => {
+    if (!ghost) return false;
+    setValue(input + ghost);
+    return true;
+  };
+  const backspace = () => setValue(stage === "input" && !edited ? "" : value.slice(0, -1));
 
   const reset = () => {
     setStage("input");
@@ -159,7 +178,9 @@ function ConnectPrompt({ active }: { active: boolean }) {
       const el = document.activeElement;
       if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) return;
       if (e.key === "Enter" && el instanceof HTMLAnchorElement) return;
-      if (e.key === "Enter") {
+      if ((e.key === "Tab" || e.key === "ArrowRight") && complete()) {
+        e.preventDefault();
+      } else if (e.key === "Enter") {
         e.preventDefault();
         submit();
       } else if (e.key === "Escape") {
@@ -195,7 +216,8 @@ function ConnectPrompt({ active }: { active: boolean }) {
         )}
         <label className="cta-field">
           <span className="cta-input">{edited ? input : ""}</span>
-          {caretOnLine && <span className="type-caret is-idle cta-caret" aria-hidden />}
+          {caretOnLine && <span className={`type-caret is-idle cta-caret ${ghost ? "is-bar" : ""}`} aria-hidden />}
+          {ghost && <span className="cta-suggest" aria-hidden>{ghost}</span>}
           <input
             ref={fieldRef}
             className="cta-field-input"
@@ -210,7 +232,9 @@ function ConnectPrompt({ active }: { active: boolean }) {
             enterKeyHint="go"
             onChange={(e) => setValue(e.target.value)}
             onKeyDown={(e) => {
-              if (e.key === "Enter") {
+              if ((e.key === "Tab" || e.key === "ArrowRight") && complete()) {
+                e.preventDefault();
+              } else if (e.key === "Enter") {
                 e.preventDefault();
                 submit();
               } else if (e.key === "Backspace" && stage === "input" && !edited) {

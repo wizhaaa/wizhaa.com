@@ -585,6 +585,17 @@ summary {
   background: var(--fg);
 }
 
+.cta-caret.is-bar::after {
+  width: 2px;
+  min-width: 2px;
+  left: 0;
+}
+
+.cta-suggest {
+  color: var(--fg-muted);
+  opacity: 0.55;
+}
+
 .cta-reply {
   min-height: 1.5em;
   white-space: pre;
