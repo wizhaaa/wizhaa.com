@@ -1,26 +1,57 @@
-import FooterIcons from "./FooterIcons";
+import { useEffect, useState } from "react";
+import { FiGithub, FiInstagram, FiLinkedin, FiSend } from "react-icons/fi";
 
-const Footer = () => {
+const socials = [
+  { href: "https://www.linkedin.com/in/notwz/", label: "LinkedIn", Icon: FiLinkedin },
+  { href: "https://github.com/wizhaaa", label: "GitHub", Icon: FiGithub },
+  { href: "https://www.instagram.com/notwillzhang/", label: "Instagram", Icon: FiInstagram },
+  { href: "mailto:wz282@cornell.edu", label: "Email", Icon: FiSend },
+];
+
+const fmtTime = (timeZone?: string) =>
+  new Date().toLocaleTimeString("en-US", { timeZone, hour: "2-digit", minute: "2-digit" });
+
+function Clock({ value }: { value: string }) {
+  const [h, rest] = value.split(":");
   return (
-    <footer>
-      <div className="divider"></div>
-      <div className="row">Copyright (c) 2024 William Zhang</div>
-      <div>
-        <div className="row">
-          <a href="https://www.linkedin.com/in/notwz/" className="nav-link">
-            LinkedIn
+    <>
+      {h}
+      <span className="blink">:</span>
+      {rest}
+    </>
+  );
+}
+
+function useTimes() {
+  const fmt = () => [fmtTime("America/New_York"), fmtTime()] as const;
+  const [t, setT] = useState(fmt);
+  useEffect(() => {
+    const id = setInterval(() => setT(fmt()), 15_000);
+    return () => clearInterval(id);
+  }, []);
+  return t;
+}
+
+export default function Footer() {
+  const [myTime, yourTime] = useTimes();
+  return (
+    <footer className="footer">
+      <span className="footer-copy">made by will</span>
+      <span className="footer-time">
+        <span>
+          NYC/DC <Clock value={myTime} />
+        </span>
+        <span>
+          YOUR TIME <Clock value={yourTime} />
+        </span>
+      </span>
+      <div className="footer-icons">
+        {socials.map(({ href, label, Icon }) => (
+          <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label}>
+            <Icon size={18} />
           </a>
-          <a href="https://github.com/wizhaaa" className="nav-link">
-            GitHub
-          </a>
-          <a href="mailto:wz282@cornell.edu" className="nav-link">
-            Email
-          </a>
-        </div>
+        ))}
       </div>
-      <FooterIcons />
     </footer>
   );
-};
-
-export default Footer;
+}
