@@ -1257,7 +1257,7 @@ html[data-theme="light"] .t-ok {
   display: grid;
   grid-template-columns: 6.5em 1fr;
   gap: 12px;
-  padding: 0 0 18px 20px;
+  padding: 0 0 clamp(10px, 2dvh, 18px) 20px;
 }
 
 .tl-row::before {
@@ -1276,6 +1276,41 @@ html[data-theme="light"] .t-ok {
   background: var(--accent);
   border-color: var(--accent);
   box-shadow: 0 0 8px var(--accent);
+}
+
+.info-h {
+  margin-top: 18px;
+}
+
+.info-cur {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.info-cur dd {
+  margin-left: 25px;
+}
+
+.info-cur div {
+  display: grid;
+  grid-template-columns: 6.5em 1fr;
+  gap: 12px;
+  align-items: baseline;
+}
+
+.info-cur dt {
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  color: var(--fg-muted);
+}
+
+.info-cur dd {
+  font-size: 15px;
+}
+
+.info-cur em {
+  font-style: italic;
 }
 
 .tl-when {

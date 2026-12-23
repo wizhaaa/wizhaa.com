@@ -7,6 +7,13 @@ const now = [
   "rebuilding this site (you're looking at it)",
 ];
 
+const offline = ["editing videos", "the gym", "gaming", "tv"];
+
+const currently: [string, string, string?][] = [
+  ["watching", "Sunshine Through the Rain"],
+  ["reading", "Norwegian Wood", "Haruki Murakami"],
+];
+
 const timeline: [string, string, string][] = [
   ["2025 —", "Software Engineer", "Amazon Web Services"],
   ["2024", "SWE Intern · CloudTrail", "Amazon Web Services"],
@@ -76,6 +83,24 @@ export default function Info() {
               </li>
             ))}
           </ol>
+
+          <h2 className="r-h info-h">off the clock</h2>
+          <p className="r-tags">
+            {offline.map((o) => (
+              <span key={o}>{o}</span>
+            ))}
+          </p>
+          <dl className="info-cur">
+            {currently.map(([k, title, by]) => (
+              <div key={k}>
+                <dt>{k}</dt>
+                <dd>
+                  <em>{title}</em>
+                  {by && <span className="tl-where"> — {by}</span>}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </aside>
       </div>
     </section>
