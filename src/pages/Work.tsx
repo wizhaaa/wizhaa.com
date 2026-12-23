@@ -1,39 +1,30 @@
-// Work: three layouts to compare — `ls` (terminal listing), `index` (editorial list), `grid` (image grid). Toggle with ?v=.
+// Work: `ls -la ~/projects` listing with a terminal-tab preview of the selected project.
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Link, useSearchParams } from "react-router";
 import { CamlBattle } from "./CamlBattle";
 import { previews, shots } from "./workPreviews";
 import { Typed, TypewriterProvider, useStarted, useTypewriter, useTypingDone, type Segment } from "../components/Typewriter";
+import { useSeo } from "../components/useSeo";
 
-type Project = { name: string; slug: string; date: string; des: string; link: string; img: string };
+type Project = { name: string; slug: string; date: string; des: string; link: string };
 
 const projects: Project[] = [
-  { name: "china delight", slug: "china-delight", date: "2021.may", des: "a modern customer experience coupled with business-facing analytics.", link: "https://www.chinadelightmd.com/", img: "/chinad.jpg" },
-  { name: "cornell reviews", slug: "cornell-reviews", date: "2024.oct", des: "hub for students to explore courses freely.", link: "https://www.cureviews.org/", img: "/cureviews.jpg" },
-  { name: "camlmon", slug: "camlmon", date: "2022.mar", des: "recreating pokemon — a childhood classic.", link: "https://github.com/wizhaaa/camlmon", img: "/camlmon.jpg" },
-  { name: "pupil", slug: "pupil", date: "2022.may", des: "discovering untapped potential with students and mentors.", link: "https://getpupil.com/", img: "/pupil.jpg" },
-  { name: "zing", slug: "zing", date: "2023.jan", des: "reimagining administration tools with automation.", link: "https://zing-lsc-prod.web.app/", img: "/lsc.jpg" },
-  { name: "d@c", slug: "design-at-cornell", date: "2022.jan", des: "home for all things design at cornell university.", link: "https://www.cudesign.io/", img: "/d@c.jpg" },
+  { name: "china delight", slug: "china-delight", date: "2021.may", des: "a modern customer experience coupled with business-facing analytics.", link: "https://www.chinadelightmd.com/" },
+  { name: "cornell reviews", slug: "cornell-reviews", date: "2024.oct", des: "hub for students to explore courses freely.", link: "https://www.cureviews.org/" },
+  { name: "camlmon", slug: "camlmon", date: "2022.mar", des: "recreating pokemon — a childhood classic.", link: "https://github.com/wizhaaa/camlmon" },
+  { name: "pupil", slug: "pupil", date: "2022.may", des: "discovering untapped potential with students and mentors.", link: "https://getpupil.com/" },
+  { name: "zing", slug: "zing", date: "2023.jan", des: "reimagining administration tools with automation.", link: "https://zing-lsc-prod.web.app/" },
+  { name: "d@c", slug: "design-at-cornell", date: "2022.jan", des: "home for all things design at cornell university.", link: "https://www.cudesign.io/" },
+  { name: "chess ai", slug: "chess-ai", date: "2024.may", des: "a browser chess engine you can play against or watch play itself.", link: "https://chess-ai-one.vercel.app/" },
+  { name: "shmood board", slug: "shmood-board", date: "2024.jan", des: "react drag-and-drop mood board library, published on npm.", link: "https://www.npmjs.com/package/shmood-dnd-board" },
+  { name: "millennium var", slug: "millennium-var", date: "2024.mar", des: "full-stack value-at-risk analytics for portfolio risk.", link: "https://github.com/wizhaaa/millenium-var" },
+  { name: "stereo vision", slug: "stereo-vision", date: "2024.mar", des: "depth from images — ncc stereo matching and photometric stereo.", link: "https://github.com/wizhaaa/computervision-stereo-project1" },
 ];
 
-type View = "ls" | "index" | "grid";
-const VIEWS: View[] = ["ls", "index", "grid"];
-
 export default function Work() {
-  const [params, setParams] = useSearchParams();
-  const view: View = VIEWS.find((v) => v === params.get("v")) ?? "ls";
-
+  useSeo({ title: "Projects — Will Zhang", description: "Projects by Will Zhang: China Delight, Cornell Reviews, Camlmon, Pupil, Zing, Design @ Cornell, Chess AI, Shmood Board, and more.", path: "/work" });
   return (
-    <section className={`work2 work2-${view}`}>
-      <nav className="view-toggle" aria-label="Layout">
-        <span>view:</span>
-        {VIEWS.map((v) => (
-          <button key={v} type="button" className={v === view ? "is-on" : ""} onClick={() => setParams(v === "ls" ? {} : { v })}>
-            {v}
-          </button>
-        ))}
-      </nav>
-      {view === "ls" ? <LsView /> : view === "index" ? <IndexView /> : <GridView />}
+    <section className="work2">
+      <LsView />
     </section>
   );
 }
@@ -93,6 +84,10 @@ function LsBody() {
   const cmdDone = useStarted("r0");
   const [sel, setSel] = useState(0);
   const p = projects[sel];
+
+  useEffect(() => {
+    if (done) document.querySelector(".ls-row.is-sel")?.scrollIntoView({ block: "nearest" });
+  }, [done, sel]);
 
   useEffect(() => {
     if (!done) return;
@@ -287,119 +282,6 @@ function SideRail({ sel, shown, onSelect }: { sel: number; shown: boolean; onSel
       <span className="side-rail-track" />
       <span className="side-rail-fill" style={{ height: `${pct}%` }} />
       <span className="side-rail-thumb" style={{ top: `${pct}%` }} />
-    </div>
-  );
-}
-
-function IndexView() {
-  const [hover, setHover] = useState<number | null>(null);
-  const thumb = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = thumb.current;
-    if (!el) return;
-    const target = { x: 0, y: 0 };
-    const pos = { x: 0, y: 0 };
-    let raf = 0;
-    const onMove = (e: PointerEvent) => {
-      target.x = e.clientX;
-      target.y = e.clientY;
-    };
-    const tick = () => {
-      pos.x += (target.x - pos.x) * 0.18;
-      pos.y += (target.y - pos.y) * 0.18;
-      el.style.transform = `translate(${pos.x + 24}px, ${pos.y - 90}px) rotate(-3deg)`;
-      raf = requestAnimationFrame(tick);
-    };
-    window.addEventListener("pointermove", onMove, { passive: true });
-    raf = requestAnimationFrame(tick);
-    return () => {
-      window.removeEventListener("pointermove", onMove);
-      cancelAnimationFrame(raf);
-    };
-  }, []);
-
-  return (
-    <div className="idx">
-      <header className="idx-head">
-        <h1 className="serif">Selected work</h1>
-        <span className="idx-count">({String(projects.length).padStart(2, "0")})</span>
-      </header>
-
-      <ol className={`idx-list ${hover !== null ? "has-hover" : ""}`} onMouseLeave={() => setHover(null)}>
-        {projects.map((proj, i) => (
-          <li key={proj.slug} style={{ animationDelay: `${i * 70}ms` }}>
-            <a
-              className={`idx-row ${hover === i ? "is-hover" : ""}`}
-              href={proj.link}
-              target="_blank"
-              rel="noreferrer"
-              onMouseEnter={() => setHover(i)}
-              onFocus={() => setHover(i)}
-              onBlur={() => setHover(null)}
-            >
-              <span className="idx-num">{String(i + 1).padStart(2, "0")}</span>
-              <img className="idx-mini" src={proj.img} alt="" />
-              <span className="idx-name serif">{proj.name}</span>
-              <span className="idx-des">{proj.des}</span>
-              <span className="idx-date">{proj.date}</span>
-              <span className="idx-arrow" aria-hidden>
-                ↗
-              </span>
-            </a>
-          </li>
-        ))}
-      </ol>
-
-      <div ref={thumb} className={`idx-thumb ${hover !== null ? "is-on" : ""}`} aria-hidden>
-        {projects.map((proj, i) => (
-          <img key={proj.slug} src={proj.img} alt="" className={i === hover ? "is-on" : ""} />
-        ))}
-      </div>
-
-      <p className="idx-foot">
-        more on <Link to="/info">/info</Link> · source on{" "}
-        <a href="https://github.com/wizhaaa" target="_blank" rel="noreferrer">
-          github
-        </a>
-      </p>
-    </div>
-  );
-}
-
-function GridView() {
-  const [hover, setHover] = useState<number | null>(null);
-  return (
-    <div className="grid">
-      <header className="grid-head">
-        <span className="prompt-user">~/projects</span>
-        <span className="grid-glob">/*.jpg</span>
-        <span className="idx-count">({String(projects.length).padStart(2, "0")})</span>
-      </header>
-      <ul className={`grid-cards ${hover !== null ? "has-hover" : ""}`} onMouseLeave={() => setHover(null)}>
-        {projects.map((proj, i) => (
-          <li key={proj.slug} style={{ animationDelay: `${i * 60}ms` }}>
-            <a
-              className={`grid-card ${hover === i ? "is-hover" : ""}`}
-              href={proj.link}
-              target="_blank"
-              rel="noreferrer"
-              onMouseEnter={() => setHover(i)}
-              onFocus={() => setHover(i)}
-              onBlur={() => setHover(null)}
-            >
-              <div className="grid-thumb">
-                <img src={proj.img} alt="" loading="lazy" />
-              </div>
-              <div className="grid-meta">
-                <span className="grid-name serif">{proj.name}</span>
-                <span className="grid-date">{proj.date}</span>
-              </div>
-              <p className="grid-des">{proj.des}</p>
-            </a>
-          </li>
-        ))}
-      </ul>
     </div>
   );
 }

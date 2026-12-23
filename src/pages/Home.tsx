@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
 import { ProgressRail, Typed, TypewriterProvider, useStarted, useTypingDone, type Segment } from "../components/Typewriter";
+import { useSeo } from "../components/useSeo";
 
 const T = {
   cmd: "whoami",
@@ -25,6 +26,7 @@ const SEGMENTS: Segment[] = [
 ];
 
 export default function Home() {
+  useSeo({ title: "Will Zhang — Software Engineer at AWS", description: "Will Zhang is a software engineer at AWS building cloud governance and compliance at scale. Cornell CS & Economics, based in NYC/DC.", path: "/" });
   const [params] = useSearchParams();
   const speed = Number(params.get("speed")) || 24.2;
   const btn = (params.get("btn") ?? "cmd") as Btn;
@@ -219,7 +221,7 @@ function HomeBody({ btn }: { btn: Btn }) {
       </div>
 
       <div className="hero-stage">
-        <img className="memoji" src="/memoji.webp" alt="Will's memoji" draggable={false} />
+        <img className="memoji" src="/memoji.webp" alt="Will's memoji" width={385} height={457} fetchPriority="high" draggable={false} />
       </div>
     </section>
   );

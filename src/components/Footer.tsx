@@ -5,7 +5,7 @@ export const socials = [
   { href: "https://www.linkedin.com/in/notwz/", label: "LinkedIn", Icon: FiLinkedin },
   { href: "https://github.com/wizhaaa", label: "GitHub", Icon: FiGithub },
   { href: "https://www.instagram.com/notwillzhang/", label: "Instagram", Icon: FiInstagram },
-  { href: "mailto:wz282@cornell.edu", label: "Email", Icon: FiSend },
+  { href: "mailto:will@wizhaa.com", label: "Email", Icon: FiSend },
 ];
 
 const fmtTime = (timeZone?: string) =>

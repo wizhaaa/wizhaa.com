@@ -1,6 +1,7 @@
 // Info: short bio, what I'm up to now, a timeline, and where to find me.
 import { Link } from "react-router";
 import { socials } from "../components/Footer";
+import { useSeo } from "../components/useSeo";
 
 const now = [
   "shipping AWS Assurance — multi-cloud compliance, launched at re:Invent",
@@ -24,6 +25,7 @@ const timeline: [string, string, string][] = [
 ];
 
 export default function Info() {
+  useSeo({ title: "About — Will Zhang", description: "About Will Zhang — software engineer at AWS, Cornell CS & Economics grad, video editor, gym-goer, and gamer.", path: "/info" });
   return (
     <section className="info">
       <p className="ls-cmd r-cmd">

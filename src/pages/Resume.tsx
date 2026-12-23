@@ -1,5 +1,6 @@
 // Resume: web version of the resume with a download for /resume.pdf. Wrap numbers in **…** to highlight them.
 import { Fragment, type ReactNode } from "react";
+import { useSeo } from "../components/useSeo";
 
 type Role = { org: string; title: string; place: string; when: string; points: string[] };
 
@@ -124,6 +125,7 @@ function RoleBlock({ r }: { r: Role }) {
 }
 
 export default function Resume() {
+  useSeo({ title: "Resume — Will Zhang", description: "Will Zhang's resume: software engineer at AWS (CloudTrail, AWS Assurance), previously Millennium Management. Cornell CS & Economics.", path: "/resume" });
   return (
     <section className="resume">
       <p className="ls-cmd r-cmd">

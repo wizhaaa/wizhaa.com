@@ -17,6 +17,7 @@ export const shots: Record<string, { url: string; src: string}> = {
   "china-delight": { url: "chinadelightmd.com", src: "/shots/chinad.webp" },
   zing: { url: "zing-lsc-prod.web.app", src: "/shots/zing.webp" },
   pupil: { url: "getpupil.com", src: "/shots/pupil.webp" },
+  "chess-ai": { url: "chess-ai-one.vercel.app", src: "/shots/chess.webp" },
 };
 
 export const previews: Record<string, ReactNode[]> = {
@@ -96,5 +97,65 @@ export const previews: Record<string, ReactNode[]> = {
     <>
       peak{"      "}fri 6–8pm
     </>,
+  ],
+  "shmood-board": [
+    <P>npm install shmood-dnd-board</P>,
+    <>
+      <G>added 1 package</G> <D>in 1s</D>
+    </>,
+    "",
+    <>
+      <A>import</A> {"{ Board, Item }"} <A>from</A> <W>"shmood-dnd-board"</W>;
+    </>,
+    <>
+      <A>import</A> <W>"shmood-dnd-board/shmood-board.css"</W>;
+    </>,
+    "",
+    <D>┌────────┐ ┌────────┐ ┌────────┐</D>,
+    <>
+      <D>│</D> <W>poem</W>{"   "}<D>│ │</D> <A>▓▓▓▓▓▓</A> <D>│ │</D> <W>note</W>{"   "}<D>│</D>
+    </>,
+    <D>└────────┘ └────────┘ └────────┘</D>,
+    <D>drag · sort · edit text · images</D>,
+  ],
+  "millennium-var": [
+    <P>var serve --model historical</P>,
+    <>
+      <G>✓</G> loaded securities universe
+    </>,
+    <>
+      <G>✓</G> indexed historical PnL
+    </>,
+    <>
+      <G>✓</G> warmed query cache
+    </>,
+    "",
+    <>
+      api{"     "}<A>GET /var?portfolio=…&amp;window=…</A>
+    </>,
+    <>
+      stack{"   "}<D>TypeScript · React · REST</D>
+    </>,
+    <>
+      latency <G>sub-second</G> <D>at peak hours</D>
+    </>,
+  ],
+  "stereo-vision": [
+    <P>python stereo.py --method ncc</P>,
+    <>
+      <G>✓</G> rectified image pair
+    </>,
+    <>
+      <G>✓</G> normalized cross-correlation
+    </>,
+    <>
+      <G>✓</G> disparity → depth map
+    </>,
+    "",
+    <P>python photometric.py</P>,
+    <>
+      <G>✓</G> surface normals + albedo
+    </>,
+    <D>depth  ░░▒▒▓▓██▓▓▒▒░░  near → far</D>,
   ],
 };

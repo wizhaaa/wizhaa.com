@@ -1,8 +1,11 @@
 // 404: terminal-style "no such file or directory" for unknown routes.
 import { Link, useLocation } from "react-router";
+import { useSeo } from "../components/useSeo";
 
 export default function NotFound() {
-  const path = `~${decodeURIComponent(useLocation().pathname)}`;
+  const { pathname } = useLocation();
+  const path = `~${decodeURIComponent(pathname)}`;
+  useSeo({ title: "404 — Will Zhang", description: "This page doesn't exist.", path: pathname, noindex: true });
   return (
     <section className="nf">
       <p className="ls-cmd r-cmd">

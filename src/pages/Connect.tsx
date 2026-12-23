@@ -1,6 +1,7 @@
 // Connect: LinkedIn plus an email composer that opens a prefilled mailto: draft.
 import { useState } from "react";
 import { FiCheck, FiCopy, FiLinkedin, FiMail } from "react-icons/fi";
+import { useSeo } from "../components/useSeo";
 
 const EMAIL = "will@wizhaa.com";
 const LINKEDIN = "https://www.linkedin.com/in/notwz/";
@@ -26,6 +27,7 @@ const topics = {
 type Topic = keyof typeof topics;
 
 export default function Connect() {
+  useSeo({ title: "Connect — Will Zhang", description: "Get in touch with Will Zhang on LinkedIn or by email about opportunities, collaborations, or just to say hi.", path: "/connect" });
   const [topic, setTopic] = useState<Topic>("opportunity");
   const [body, setBody] = useState<string>(topics.opportunity.body);
   const [copied, setCopied] = useState(false);
