@@ -178,7 +178,7 @@ summary {
   position: relative;
   display: inline-block;
   color: var(--fg-muted);
-  transition: color 0.2s, text-shadow 0.25s;
+  transition: color 0.2s;
 }
 
 .nav a:hover {
@@ -187,10 +187,6 @@ summary {
 
 .nav a.active {
   color: var(--accent-text);
-  text-shadow:
-    0 0 6px rgb(91 88 255 / 0.9),
-    0 0 16px rgb(91 88 255 / 0.6),
-    0 0 28px rgb(91 88 255 / 0.35);
 }
 
 .nav a.active::after {
