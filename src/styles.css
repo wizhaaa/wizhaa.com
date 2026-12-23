@@ -395,7 +395,7 @@ summary {
 }
 
 .skip-hint {
-  font-size: 13px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   opacity: 0.55;
   pointer-events: none;
@@ -450,9 +450,9 @@ summary {
 .tw-scrub {
   appearance: none;
   -webkit-appearance: none;
-  width: clamp(80px, 12vw, 140px);
+  width: clamp(120px, 16vw, 200px);
   height: 1.5px;
-  margin: 0 6px;
+  margin: 0;
   border-radius: 2px;
   background: linear-gradient(to right, var(--accent) var(--pct, 0%), var(--line) var(--pct, 0%));
   outline: none;
@@ -803,7 +803,7 @@ summary {
 }
 
 .footer-slot .tw-controls {
-  padding: 0 12px; /* breathing room before the line resumes */
+  padding: 0 8px; /* small breath before the line resumes */
   transition: opacity 0.4s ease;
 }
 

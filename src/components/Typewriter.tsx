@@ -172,28 +172,12 @@ export function useTypingDone() {
   return progress >= total;
 }
 
-/** Tape-deck style controls: restart, play/pause, forward, scrub bar, speed. */
+/** Scrub bar for the intro: shows progress, drag to scrub. */
 export function TypewriterControls({ className = "" }: { className?: string }) {
-  const { progress, total, paused, rate, setPaused, cycleRate, seek } = useContext(TypeCtx);
-  const done = progress >= total;
-  const pct = total ? (progress / total) * 100 : 100;
+  const { progress, total, seek } = useContext(TypeCtx);
+  const pct = total ? (Math.min(progress, total) / total) * 100 : 100;
   return (
-    <div className={`tw-controls ${className}`} data-tw-controls role="group" aria-label="Intro playback">
-      <button type="button" onClick={() => { seek(0); setPaused(false); }} aria-label="Restart" title="restart">
-        ⟲
-      </button>
-      <button
-        type="button"
-        onClick={() => (done ? (seek(0), setPaused(false)) : setPaused(!paused))}
-        aria-label={done ? "Replay" : paused ? "Play" : "Pause"}
-        title={done ? "replay" : paused ? "play" : "pause"}
-        className="tw-play"
-      >
-        {done || paused ? "▶" : "❚❚"}
-      </button>
-      <button type="button" onClick={() => seek(progress + 12)} aria-label="Forward" title="forward">
-        »
-      </button>
+    <div className={`tw-controls ${className}`} data-tw-controls>
       <input
         className="tw-scrub"
         type="range"
@@ -204,9 +188,6 @@ export function TypewriterControls({ className = "" }: { className?: string }) {
         aria-label="Scrub intro"
         style={{ "--pct": `${pct}%` } as React.CSSProperties}
       />
-      <button type="button" onClick={cycleRate} aria-label={`Speed ${rate}x`} title="speed" className="tw-rate">
-        {rate}×
-      </button>
     </div>
   );
 }
