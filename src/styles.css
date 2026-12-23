@@ -899,10 +899,6 @@ html[data-theme="light"] .term-tab.is-on {
   animation: line-in 0.2s ease both;
 }
 
-.term-shot.is-pixel {
-  image-rendering: pixelated;
-}
-
 .term-scene {
   flex: 1;
   min-height: 0;

@@ -12,11 +12,11 @@ const P = ({ children }: { children: ReactNode }) => (
   </>
 );
 
-export const shots: Record<string, { url: string; src: string; pixel?: boolean }> = {
+export const shots: Record<string, { url: string; src: string}> = {
   "cornell-reviews": { url: "cureviews.org", src: "/shots/cureviews.webp" },
   "china-delight": { url: "chinadelightmd.com", src: "/shots/chinad.webp" },
-  zing: { url: "zing-lsc-prod.web.app", src: "/shots/zing-px.png", pixel: true },
-  pupil: { url: "getpupil.com", src: "/shots/pupil-px.png", pixel: true },
+  zing: { url: "zing-lsc-prod.web.app", src: "/shots/zing.webp" },
+  pupil: { url: "getpupil.com", src: "/shots/pupil.webp" },
 };
 
 export const previews: Record<string, ReactNode[]> = {

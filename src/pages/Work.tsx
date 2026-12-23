@@ -220,7 +220,7 @@ function LsBody() {
                 <div className="term-line">
                   <span className="t-sigil">$ </span>open https://{shots[p.slug].url}
                 </div>
-                <img className={`term-shot ${shots[p.slug].pixel ? "is-pixel" : ""}`} src={shots[p.slug].src} alt="" />
+                <img className="term-shot" src={shots[p.slug].src} alt="" />
               </>
             ) : (
               <>
