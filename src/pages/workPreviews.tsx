@@ -12,6 +12,47 @@ const P = ({ children }: { children: ReactNode }) => (
   </>
 );
 
+function banner(lines: string[]): ReactNode[] {
+  const W = 6;
+  const H = 7;
+  const cols = Math.max(...lines.map((l) => l.length));
+  const cells: [number, number][] = [];
+  lines.forEach((l, r) => [...l].forEach((ch, c) => ch === "█" && cells.push([c, r])));
+  return [
+    <svg
+      className="t-banner"
+      viewBox={`0 0 ${cols * W + 3} ${lines.length * H + 3}`}
+      shapeRendering="crispEdges"
+      aria-hidden
+    >
+      {cells.map(([c, r]) => (
+        <rect key={`s${c}-${r}`} className="t-banner-shadow" x={c * W + 2.5} y={r * H + 2.5} width={W} height={H} />
+      ))}
+      {cells.map(([c, r]) => (
+        <rect key={`f${c}-${r}`} className="t-banner-fill" x={c * W} y={r * H} width={W} height={H} />
+      ))}
+    </svg>,
+  ];
+}
+
+const ZING = [
+  " ███████╗██╗███╗   ██╗ ██████╗ ",
+  " ╚══███╔╝██║████╗  ██║██╔════╝ ",
+  "   ███╔╝ ██║██╔██╗ ██║██║  ███╗",
+  "  ███╔╝  ██║██║╚██╗██║██║   ██║",
+  " ███████╗██║██║ ╚████║╚██████╔╝",
+  " ╚══════╝╚═╝╚═╝  ╚═══╝ ╚═════╝ ",
+];
+
+const PUPIL = [
+  " ██████╗ ██╗   ██╗██████╗ ██╗██╗     ",
+  " ██╔══██╗██║   ██║██╔══██╗██║██║     ",
+  " ██████╔╝██║   ██║██████╔╝██║██║     ",
+  " ██╔═══╝ ██║   ██║██╔═══╝ ██║██║     ",
+  " ██║     ╚██████╔╝██║     ██║███████╗",
+  " ╚═╝      ╚═════╝ ╚═╝     ╚═╝╚══════╝",
+];
+
 export const shots: Record<string, { url: string; src: string }> = {
   "cornell-reviews": { url: "cureviews.org", src: "/shots/cureviews.webp" },
   "china-delight": { url: "chinadelightmd.com", src: "/shots/chinad.webp" },
@@ -40,47 +81,36 @@ export const previews: Record<string, ReactNode[]> = {
   ],
   zing: [
     <P>zing groups --course CS2110</P>,
-    <>
-      <G>✓</G> parsed survey responses
-    </>,
-    <>
-      <G>✓</G> matched by availability
-    </>,
-    <>
-      <G>✓</G> balanced group sizes <D>(4)</D>
-    </>,
-    <>
-      <G>✓</G> drafted intro emails
-    </>,
+    ...banner(ZING),
     "",
     <>
-      groups{"   "}<A>36</A>
+      <D>students</D>{"          "}<D>groups</D>
     </>,
     <>
-      students <A>142</A>
+      <W>● ● ● ● ● ●</W>{"  "}<D>──▶</D>{"  "}<A>[●●●●]</A> <A>[●●●●]</A>
     </>,
     <>
-      manual{"   "}<D>0 spreadsheets</D>
+      <W>● ● ● ● ● ●</W>{"  "}<D>──▶</D>{"  "}<A>[●●●●]</A> <A>[●●●●]</A>
+    </>,
+    <>
+      <G>✓</G> matched by schedule · <D>no spreadsheets</D>
     </>,
   ],
   pupil: [
-    <P>pupil mentors --subject math</P>,
-    <D>NAME{"        "}FOCUS{"       "}MATCH</D>,
-    <>
-      a. chen{"     "}calculus{"    "}<A>●●●●●</A>
-    </>,
-    <>
-      j. okafor{"   "}statistics{"  "}<A>●●●●</A><D>○</D>
-    </>,
-    <>
-      m. reyes{"    "}algebra{"     "}<A>●●●●</A><D>○</D>
-    </>,
-    <>
-      s. patel{"    "}geometry{"    "}<A>●●●</A><D>○○</D>
-    </>,
+    <P>pupil match --subject math</P>,
+    ...banner(PUPIL),
     "",
     <>
-      <W>›</W> request intro with a. chen? <D>[Y/n]</D>
+      {"  "}student <W>●</W>
+      <D>─────────────</D>
+      <A>●</A> mentor
+    </>,
+    <>
+      {"  "}<D>match</D> <A>●●●●</A>
+      <D>○</D>{"  "}<D>calculus · weekly · virtual</D>
+    </>,
+    <>
+      <W>›</W> request intro? <D>[Y/n]</D>
     </>,
   ],
   camlmon: [

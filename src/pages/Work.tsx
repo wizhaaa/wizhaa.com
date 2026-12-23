@@ -181,7 +181,7 @@ function LsBody() {
             ) : (
               <>
                 {(previews[p.slug] ?? []).map((line, i) => (
-                  <div key={i} className="term-line" style={{ animationDelay: `${i * 45}ms` }}>
+                  <div key={i} className={`term-line ${isBanner(line) ? "is-banner" : ""}`} style={{ animationDelay: `${i * 45}ms` }}>
                     {line === "" ? "\u00a0" : line}
                   </div>
                 ))}
@@ -204,6 +204,10 @@ function LsBody() {
       <SideRail sel={sel} shown={done} onSelect={setSel} />
     </div>
   );
+}
+
+function isBanner(line: unknown) {
+  return typeof line === "object" && line !== null && (line as { type?: unknown }).type === "svg";
 }
 
 function SideRail({ sel, shown, onSelect }: { sel: number; shown: boolean; onSelect: (i: number) => void }) {

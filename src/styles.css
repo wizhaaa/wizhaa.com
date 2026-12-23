@@ -922,6 +922,25 @@ html[data-theme="light"] .term-tab.is-on {
   animation: line-in 0.35s ease 0.15s both;
 }
 
+.term-line.is-banner {
+  margin: 10px 0;
+  line-height: 0;
+}
+
+.t-banner {
+  height: 6.2em;
+  width: auto;
+  max-width: 100%;
+}
+
+.t-banner-fill {
+  fill: var(--accent-text);
+}
+
+.t-banner-shadow {
+  fill: rgb(var(--glow-rgb) / 0.55);
+}
+
 .t-dim {
   color: var(--fg-muted);
 }
@@ -1501,6 +1520,10 @@ html[data-theme="light"] .t-ok {
     padding: 10px 12px;
     font-size: 9px;
     line-height: 1.45;
+  }
+
+  .term-line.is-banner {
+    margin: 6px 0;
   }
 
   .ls-preview-cap {
